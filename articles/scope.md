@@ -1,5 +1,7 @@
 # SCOPE: Chunking-and-Summarization Prompt Compression
 
+*Note: While this technique is mentioned in our survey, we were unable to locate the specific paper that introduced this method. If you know of the original paper, please contribute by submitting a pull request or opening an issue.*
+
 ## Algorithm Overview
 
 SCOPE (Semantic Compression via chunking and summarization) implements a chunking-and-summarization mechanism for prompt compression. It divides prompts into coherent semantic units and applies dynamic compression ratios based on content importance, using pre-trained BART models for chunk rewriting.

@@ -1,5 +1,7 @@
 # Attention-Based Prompt Compression Methods
 
+*Note: While these techniques are mentioned in our survey, we were unable to locate the specific papers that introduced these methods. If you know of the original papers, please contribute by submitting a pull request or opening an issue.*
+
 ## Algorithm Overview
 
 Attention-based prompt compression methods leverage the attention mechanisms inherent in Transformer models to identify and preserve important information while compressing prompts. These methods include Evaluator Head-Based Prompt Compression (EHPC), H2O (Heavy-Hitter Oracle), and SnapKV, each with unique approaches to optimizing attention patterns for compression.

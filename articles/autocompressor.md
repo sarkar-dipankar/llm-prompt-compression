@@ -1,5 +1,7 @@
 # AutoCompressor: Recursive Prompt Compression for Ultra-Long Contexts
 
+*Note: While this technique is mentioned in our survey, we were unable to locate the specific paper that introduced this method. If you know of the original paper, please contribute by submitting a pull request or opening an issue.*
+
 ## Algorithm Overview
 
 AutoCompressor is a learned compression technique designed to handle ultra-long contexts through recursive compression. It processes segments up to 30,720 tokens by iteratively compressing sub-prompts and using summary vectors as soft prompts, making it particularly effective for long-form applications.
