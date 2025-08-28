@@ -1,0 +1,846 @@
+                                            ON BETTER APPROXIMATION ORDER FOR THE NONLINEAR q-BERNSTEIN
+                                                        OPERATOR OF MAXIMUM PRODUCT KIND
+
+                                                                                    SEZİN ÇİT AND OGÜN DOĞRU
+
+
+                                                   Abstract. Nonlinear q-Bernstein operator of max-product kind was introduced
+                                                                                                                        q       and its approximation
+                                                   order was examined, and the order of approximation was found to be 1/ [n]q by Duman in [8]. In this
+                                                   paper, we found a better order of approximation for this operator.
+arXiv:2401.09390v2 [math.FA] 28 Jan 2024
+
+
+
+
+                                                                                              1. Introduction
+                                              In recent years, the nonlinear Bernstein operator of max-product kind has been introduced, and some
+                                           approximation properties have been examined by Bede et al. [1], [4]. About nonlinear max-product type
+                                           operators details can be found in [6], [5], [3] and [2]. These type of nonlinear max-product operators are
+                                           defined in the semi-ring structure called as the maximum product algebra by replacing the maximum
+                                           with the sum as
+                                                                                                   n
+                                                                                                     pn,k (x) f nk
+                                                                                                  W                
+
+                                                                               Bn(M) (f ) (x) = k=0 Wn               ,
+                                                                                                        pn,k (x)
+                                                                                                                k=0
+                                                                                                                 n−k
+                                           where n ∈ N, f ∈ C [0, 1] , x ∈ [0, 1] , and pn,k (x) = nk xk (1 − x)
+                                                                                                     
+                                                                                                                     . The order of approximation for
+                                             (M)                                                                               √
+                                           Bn (f ) (x) can be found in [1] by means of the modulus of continuity as ω (f ; 1/ n). In [7] we find that
+                                                                                                                   1
+                                           the order of approximation of this operator can be obtained as 1/n1− α , where α = 2, 3, ... . So, we show
+                                           that the order of approximation for this operator given in [1] can be improved for big enough values of α.
+                                              The classical Bernstein polynomials based on q-integers was introduced in [10], [9] as
+                                                                                      n 
+                                                                                                        ! n−k−1
+                                                                                                   [k]q
+                                                                                              
+                                                                                     X    n                   Y
+                                                                     Bn,q (f ) (x) =            f         xk       (1 − q s x)
+                                                                                           k q     [n]q
+                                                                                        k=0                   s=0
+
+                                           where n ∈ N, f ∈ C [0, 1] , x ∈ [0, 1] and q ∈ (0, 1].
+                                             First of all, we recall some definations for the concept of q-integer. The definition of the q-integer for
+                                           any nonnegative integer n is
+                                                                                          1−qn
+                                                                                            1−q   if q ∈ (0, 1)
+                                                                                  [n]q =                        .
+                                                                                              n   if   q=1
+                                           The q-factorial is defind as
+                                                                                        
+                                                                                            [n]q ... [2]q [1]q        if   n = 1, 2, ...
+                                                                             [n]q ! =
+                                                                                                     1                if     n=0
+                                           and the q-binomial coefficient is defind as
+                                                                                                                [n]q !
+                                                                                                
+                                                                                             n
+                                                                                                      =                       .
+                                                                                             k    q       [k]q ! [n − k]q !
+                                           In [8], Duman introduced nonlinear q-Bernstein operator as
+                                                                                                      n
+                                                                                                      W                        [k] 
+                                                                                                            pn,k (x; q) f           q
+                                                                                                                                  [n]q
+                                                                                 (M)
+                                                                                Bn,q (f ) (x) = k=0            n
+                                                                                                               W                         ,               (1.1)
+                                                                                                                     pn,k (x; q)
+                                                                                                               k=0
+
+
+                                             2020 Mathematics Subject Classification. 41A10, 41A25, 41A36.
+                                             Key words and phrases. Nonlinear q-Bernstein operator of maximum product kind, modulus of continuity.
+                                                                                                           1
+2                                            SEZİN ÇİT AND OGÜN DOĞRU
+
+                                                                             n−k−1
+                                                                                                       
+                                                                                                n
+                                                                          xk       (1 − q s x) . And then he
+                                                                               Q
+where n ∈ N, f ∈ C [0, 1] , x ∈ [0, 1], q ∈ (0, 1) and pn,k (x; q) =
+                                                                        q     s=0               k
+                                                                       q
+obtained the order of approximation for this operator by means of 1/ [n]q .
+   In this paper, our aim is to improve this order of approximation for the nonlinear q-Bernstein operator
+similarly as [7].
+
+                                    2. Construction of the Operators
+                                                                                                     W
+  In this section, let’s recall the concepts in [8]. Over the set of R+ , we consider the operations
+(maximum) and · (product). Then (R+ , ∨, ·) has a semirings structure and it is called as maximum
+product algebra (see, for instance, [4], [5]). Let us consider
+                             C+ [0, 1] = {f : [0, 1] → R+ : f continuous on [0, 1]} .
+       (M)
+Since Bn,q (f ) (0) = f (0) for all n, in this part, we will consider x > 0 in the notations, proofs and
+                                                (M)
+statements of the all approximation result. Bn,q (f ) (x) is a positive operator because of f ∈ C+ [0, 1] ,
+and pn,k (x; q) > 0 for all x ∈ [0, 1] . But, it is not linear over C+ [0, 1] . Now, let us consider f, g ∈ C+ [0, 1] ,
+by the definition we see that,
+                                               (M)             (M)
+                                     f ≤ g =⇒ Bn,q (f ) (x) ≤ Bn,q (g) (x) .                                                    (2.1)
+        (M)
+So, Bn,q (f ) (x) is increasing with respect to f. In adition, for any f, g ∈ C+ [0, 1] we get
+                                 (M)                (M)             (M)
+                                Bn,q (f + g) (x) ≤ Bn,q (f ) (x) + Bn,q (g) (x) .                                               (2.2)
+Let ω (f, δ), δ > 0, denote the classical modulus of continuity of f ∈ C+ [0, 1] defined by
+                                          ω (f, δ) = max |f (x) − f (y)| .
+                                                        x,y∈[0,1]
+
+Using (2.1), (2.2), and also applying Corollary 3 in [4] or Corollary 2.3 in [1], we have the following:
+Corollary 2.1. [8] For all f ∈ C+ [0, 1] , n ∈ N, x ∈ [0, 1] and q ∈ (0, 1) we have
+                                      (M)
+                                     Bn,q (f ) (x) − f (x) ≤ 2ω (f, δ n (x; q)) ,
+where
+                                               (M)
+                                δ n (x; q) := Bn,q (ϕx ) (x) with ϕx (t) = |t − x| .
+
+                                                 3. Auxiliary Results
+    Let us define the following expression
+                                        h similar as ini [8].
+                                                   [j]q   [j+1]q
+    For each k, j ∈ {0, 1, ..., n} and x ∈       [n+1]q , [n+1]q       ,
+                                                        [k]
+                                         pn,k (x; q) [n]q − x                                                   pn,k (x; q)
+                                                              q
+                      Mk,n,j (x; q) =                                      and mk,n,j (x; q) =                              .
+                                              pn,j (x; q)                                                       pn,j (x; q)
+If k ≥ j + 1 then we have                                                        [k]         
+                                                                  pn,k (x; q)     [n]q
+                                                                                        q
+                                                                                            −x
+                                        Mk,n,j (x; q) =                                                 ,
+                                                                           pn,j (x; q)
+and if k ≤ j − 1 then we have
+                                                                                 [k]
+                                                                                       
+                                                                  pn,k (x; q) x − [n]q
+                                                                                                q
+                                        Mk,n,j (x; q) =                                                 .
+                                                                           pn,j (x; q)
+                                         h [j]     [j+1]q
+                                                                  i
+                                             q
+Also for k, j ∈ {0, 1, ..., n} and x ∈    [n+1]q , [n+1]q
+  if k ≥ j + 2 then we have                                                    [k]               
+                                                              pn,k (x; q)       [n+1]q
+                                                                                      q
+                                                                                                −x
+                                     M k,n,j (x; q) =                                                       ,
+                                                                           pn,j (x; q)
+if k ≤ j − 2 then we have                                                           
+                                                                                [k]q
+                                                              pn,k (x; q) x − [n+1]
+                                                                                                    q
+                                     M k,n,j (x; q) =                                                       .
+                                                                           pn,j (x; q)
+                                                                                                                       3
+
+
+At this point, let us recall the following two lemmas:
+                                           h [j]     [j+1]
+                                                           i
+                                                 q
+Lemma 3.1. [8] Let q ∈ (0, 1) and x ∈ [n+1]        , [n+1]q . Then we have
+                                                      q           q
+   (i) for all k, j ∈ {0, 1, ..., n} with k ≥ j + 2,
+                                                                                       
+                                                                                   2
+                          M k,n,j (x; q) ≤ Mk,n,j (x; q) ≤                1+                M k,n,j (x; q) ,
+                                                                               q n+1
+
+   (ii) for all k, j ∈ {0, 1, ..., n} with k ≤ j − 2,
+                                                                   
+                                                                  2
+                      Mk,n,j (x, q) ≤ M k,n,j (x; q) ≤ 1 + n Mk,n,j (x; q) .
+                                                                 q
+                                                                          h [j]     [j+1]
+                                                                                          i
+                                                                                q
+Lemma 3.2. [8] Let q ∈ (0, 1) . Then for all k, j ∈ {0, 1, ..., n} and x ∈ [n+1]  , [n+1]q , we get
+                                                                                                        q      q
+
+
+
+                                                    mk,n,j (x; q) ≤ 1.
+
+Lemmah [j] 3.3.    Leti q ∈ (0, 1) moreover q = (qn ) , n ∈ N and limn→∞ qn = 1, j ∈ {0, 1, ..., n} and
+                [j+1]
+x ∈ [n+1] q
+              , [n+1]q and α = 2, 3, ... . Then we have
+            q         q
+                                                                     α1
+   (i) if k ∈ {j + 2, j + 3, ..., n − 1} and [k + 1]q − q k [k + 1]q      ≥ [j + 1]q then
+
+                                          M k,n,j (x; q) ≥ M k+1,n,j (x; q),
+                                                     α1
+(ii) if k ∈ {1, 2, ..., j − 2} and [k]q + q k−1 [k]q      ≤ [j]q then
+
+                                          M k,n,j (x; q) ≥ M k−1,n,j (x; q).
+
+Proof. (i) From the case (i) of Lemma 4 in [8], we can write
+
+                                   M k,n,j (x; q)    [k + 1]q [k]q − [j + 1]q
+                                                   ≥                              .
+                                  M k+1,n,j (x; q)   [j + 1]q [k + 1]q − [j + 1]q
+
+   After this point we will use a different proof tecnique from [8].
+   By the induction method, let’s show that, the following inequality
+
+                                          [k + 1]q        [k]q − [j + 1]q
+                                                                                       ≥1                          (3.1)
+                                          [j + 1]q [k + 1]q − [j + 1]q
+
+                                                α1
+holds for k ≥ j + 2 and [k + 1]q − q k [k + 1]q      ≥ [j + 1]q .
+                                          q              1
+                                                         α
+  For α = 2, this inequality is [k + 1]q − q k [k + 1]q ≥ [j + 1]q , which becomes the demonstrated case
+(i) of Lemma 4 in [8]. So, we obtain the inequality (3.1) for α = 2.
+   Now, we assume that the inequalty (3.1) is provided for α − 1. This means that (3.1) holds for k ≥ j + 2
+                              1
+                             α−1
+and [k + 1]q − q k [k + 1]q       ≥ [j + 1]q . It follows that
+
+                                              1
+                                             α−1
+                    [k + 1]q − q k [k + 1]q               ≥                             [j + 1]q
+                                                                                                  1
+                                                                                                 α−1
+                         [k + 1]q − [j + 1]q              ≥                        q k [k + 1]q
+                                            α−1
+                       [k + 1]q − [j + 1]q                ≥                            q k [k + 1]q
+                                            α
+                           ([k+1]q −[j+1]q )
+                             [k+1]q −[j+1]q               ≥                   q k [k + 1]q
+                                             α                                               
+                        [k + 1]q − [j + 1]q               ≥       q k [k + 1]q [k + 1]q − [j + 1]q .
+4                                           SEZİN ÇİT AND OGÜN DOĞRU
+
+
+    Also, since k ≥ j + 2 then [k + 1]q ≥ [j + 3]q , the we have
+
+                                   [k + 1]q − [j + 1]q        ≥ [j + 3]q − [j + 1]q
+                                                                     1 − q j+3     1 − q j+1
+                                                              =                 −
+                                                                        1−q          1−q
+                                                                       j+1     j+3
+                                                                     q     −q
+                                                              =
+                                                                         1−q
+                                                                     q j+1 1 − q 2
+                                                                                   
+                                                              =
+                                                                          1−q
+                                                                     q j+1 (1 − q) (1 + q)
+                                                              =
+                                                                              1−q
+                                                                       j+1
+                                                              =      q     (1 + q) .
+
+Since limn→∞ qn = 1 then q j+1 (1 + q) ≥ 1. So we obtain [k + 1]q − [j + 1]q ≥ 1. From the result given
+above, we get
+                                                α                                                      
+                           [k + 1]q − [j + 1]q          ≥         q k [k + 1]q        [k + 1]q − [j + 1]q
+                                                                             
+                                                        ≥         q k [k + 1]q .
+
+So, (3.1) is true for α, hence, for arbitrary α = 2, 3, ..., the inequality (3.1) is provided when [k + 1]q −
+                1
+               α−1
+ q k [k + 1]q       ≥ [j + 1]q . So we obtain,
+
+                                 M k,n,j (x; q)    [k + 1]q [k]q − [j + 1]q
+                                                 ≥                              ≥ 1.
+                                M k+1,n,j (x; q)   [j + 1]q [k + 1]q − [j + 1]q
+
+    (ii) From the case (ii) of Lemma 4 in [8], we can write
+
+                                         M k,n,j (x)    [j]q [j]q − [k]q
+                                                      ≥                      .
+                                        M k−1,n,j (x)   [k]q [j]q − [k − 1]q
+
+  After this point we will use the our proof technique again. Same as proof of (i), using the induction
+method, let’s show that the following inequality
+
+                                                 [j]q       [j]q − [k]q
+                                                                             ≥1                                 (3.2)
+                                                 [k]q [j]q − [k − 1]q
+
+                                          α1
+holds for k ≤ j − 2 and [k]q + q k−1 [k]q      ≤ [j]q .
+                                        q            1
+  For α = 2, this inequality is [k]q + q k−1 [k]qα ≤ [j]q , which becomes the demonstrated case (ii) of
+Lemma 4 in [8]. So, we obtain the inequality (3.2) is satisfied.
+  Now, we assume that (3.2) is correct for α − 1. This means that the inequality (3.2) is provided for
+                                  1
+                                 α−1
+k ≤ j − 2 and [k]q + q k−1 [k]q       ≤ [j]q . It follows
+
+                                                         1
+                                                        α−1
+                                   [k]q + q k−1 [k]q                   ≤                [j]q
+                                                      1
+                                                     α−1
+                                         q k−1 [k]q                    ≤        [j]q − [k]q
+                                                                                         α−1
+                                          q k−1 [k]q                   ≤      [j]q − [k]q
+                                                                                     α
+                                  q k−1 [k]q [j]q − [k]q               ≤       [j]q − [k]q .
+                                                                                                                      5
+
+
+Also, since k ≤ j − 2 then k + 2 ≤ j, [k + 1]q ≥ [j + 3]q . So we have
+                                       [j]q − [k]q    ≥ [k + 2]q − [k]q
+                                                        1 − q k+2     1 − qk
+                                                      =            −
+                                                           1−q        1−q
+                                                          k     k+2
+                                                        q −q
+                                                      =
+                                                            1−q
+                                                        q 1 − q2
+                                                          k
+                                                                    
+                                                      =
+                                                             1−q
+                                                      = q k (1 + q) .
+Since limn→∞ qn = 1 then q k (1 + q) ≥ 1. It follows [j]q − [k]q ≥ 1 and we obtain q k−1 [k]q ≤
+                                α
+ q k−1 [k]q [j]q − [k]q ≤ [j]q − [k]q .Which gives the desired result.                        
+                                                          h [j]     [j+1]
+                                                                          i
+                                                                q
+Lemma 3.4. [8] Let q ∈ (0, 1) , j ∈ {0, 1, ..., n} and x ∈ [n+1]  , [n+1]q . Then we get
+                                                                         q             q
+
+                                            n
+                                            _
+                                                  pn,k (x; q) = pn,j (x; q).
+                                            k=0
+
+                                          4. Approximation Results
+                                                                                                                (M)
+   The main aim of this section is to obtain a better order of approximation for the operators Bn,q (f ) (x)
+to the function f by means of the modulus of continuity. According to the following theorem we can say
+that the order of approximation can be improved when the α is big enough. Moreover if we choose as
+α = 2, these results turn out to be the results in [8].
+Theorem 4.1. If f : [0, 1] → R+ is continuous, then we have the following order of approximation for
+     (M)
+the Bn,q (f ) (x) to the function f by means of the modulus of continuity:
+                                                                   
+                                               
+              (M)                            2              1
+           Bn,q   (f ) (x) − f (x) ≤ 4 1 + n+1 ω f ;          1− 1
+                                                                     , for all n ∈ N, x ∈ [0, 1]
+                                           q           [n + 1]q α
+where α = 2, 3, ... and q ∈ (0, 1) moreover q = (qn ) , n ∈ N and limm→∞ qn = 1.
+Proof. Since nonlinear max-product q-Bernstein operators satisfy the conditions in Corollary 2.1, we get
+                                                                     
+                         (M)                          1 (M)
+                        Bn,q (f ) (x) − f (x) ≤ 2 1 + Bn,q (ϕx ) (x) ω (f, δ) ,                    (4.1)
+                                                     δn
+where ϕx (t) = |t − x| . At this point let us denote
+                                                    Wn                       [k]
+                                                             pn,k (x; q) [n]q − x
+                                                                                   q
+                                       (M)
+                          En,q (x) := Bn,q (ϕx ) (x) = k=0 W
+                                                           n                               , x ∈ [0, 1] .
+                                                                    pn,k (x; q)
+                                                              k=0
+          h [j]     [j+1]q
+                             i
+                  q
+Let x ∈    [n+1]q , [n+1]q  , where j ∈ {0, 1, ..., n} is fixed, arbitary. By Lemma 3.4 we can easily obtain
+                                                                       "                    #
+                                                                           [j]q    [j + 1]q
+                          En,q (x) = max {Mk,n,j (x; q)} , x ∈                   ,            .
+                                     k=0,1,...,n                         [n + 1]q [n + 1]q
+                                                                    1
+It can be examined, from Corollary 6 in [8], that Mk,n,0 (x; q) ≤ [n+1]   , for k = 0, 1, 2, ..., n and j = 0,
+          h       i                                                     q
+               1                                                                             1
+where x ∈ 0, [n+1] . So, we have an upper estimate for any k = 0, 1, ..., n, En,q (x) ≤ [n+1]      when j = 0.
+                      q                                                                                     q
+   Now, it remains
+h [j]            i     to find an upper estimate for each Mk,n,j (x) when j = 1, 2, ..., n, is fixed, x ∈
+      q   [j+1]q
+ [n+1]q , [n+1]q , k ∈ {0, 1, ..., n} and α = 2, 3, ... . In fact we will prove that
+                                                                        
+                                                                     2
+                                                            2 1 + qn+1
+                                            Mk,n,j (x) ≤            1− 1
+                                                                           ,                         (4.2)
+                                                             [n + 1]q α
+6                                                           SEZİN ÇİT AND OGÜN DOĞRU
+
+              h [j]    [j+1]q
+                              i
+                      q
+for all x ∈    [n+1] , [n+1]    , k = 0, 1, 2, ..., n which directly will implies that
+                          q        q
+
+
+
+
+                                                                       
+                                                                     2
+                                                             2 1 + qn+1
+                                          En,q (x) ≤                              1
+                                                                               1− α
+                                                                                             , for all x ∈ [0, 1] , n ∈ N
+                                                                 [n + 1]q
+
+
+                                        
+                                      2
+                               2 1+ qn+1
+and choosing δ n =                     1− 1
+                                               in (4.1) we obtain the estimate in the statement immediately.
+                                [n+1]q    α
+
+    So, in order to completing the proof of (4.2), we consider the following cases:
+    1) k ∈ {j − 1, j, j + 1},
+    2) k ≥ j + 2,
+    and
+    3) k ≤ j − 2.
+                                                                      [j−1]
+                                                                           
+    Case 1). If k = j − 1, then Mj−1,n,j (x; q) = mj−1,n,j (x; q) x − [n] q . Since by Lemma 3.2, we get
+                                                                                                                             q
+
+
+
+
+                                                                                                  [j − 1]q
+                                              Mj−1,n,j (x; q) ≤                         x−
+                                                                                                       [n]q
+                                                                                            [j + 1]q              [j − 1]q
+                                                                                ≤                            −
+                                                                                            [n + 1]q              [n + 1]q
+                                                                                                j−1
+                                                                                            q      (1 + q)      2
+                                                                                =                          ≤          .
+                                                                                                [n + 1]q     [n + 1]q
+
+
+                                         h [j]           [j+1]
+                                                                     i
+                                                 q     q
+    If k = j, then since x ∈              [n+1] , [n+1]                  we get
+                                                     q           q
+
+
+
+
+                                                                              [j]
+                                                          pn,j (x) [n]q − x                              [j]q                [j]q         [j]q
+                                                                                    q
+                              Mj,n,j (x; q) =                                                     =               −x ≤              −
+                                                                     pn,j (x)                            [n]q                [n]q       [n + 1]q
+                                                                          n
+                                                             [j]q q                            1
+                                                 =                                      ≤            .
+                                                          [n]q [n + 1]q                     [n + 1]q
+
+
+                                                                                                 [j+1]             
+                                                                                                             q
+    If k = j + 1, then Mj+1,n,j (x; q) = mj+1,n,j (x; q)                                              [n]q       − x . Since by Lemma 3.2 we get
+
+
+
+                                                                                        [j + 1]q
+                                              Mj+1,n,j (x; q) ≤                                          −x
+                                                                                            [n]q
+                                                                                        [j + 1]q                   [j]q
+                                                                              ≤                          −
+                                                                                            [n]q                 [n + 1]q
+                                                                                        [j + 1]q [n + 1]q − [j]q [n]q
+                                                                              =
+                                                                                                       [n]q [n + 1]q
+                                                                                           3
+                                                                              ≤                  .
+                                                                                        [n + 1]q
+                                                                                                                 7
+
+                                                                                 α1
+  Case 2). Subcase a). Firstly assume that k ≥ j + 2 and [k + 1]q − q k [k + 1]q      < [j + 1]q . Since the
+                                      α1
+hypothesis also q [k]q − q k [k + 1]q      < q [j]q and since Lemma 3.2 we get
+                                                                                       !
+                                                                       [k]q
+                         M k,n,j (x; q)   = mk,n,j (x; q)                        −x
+                                                                    [n + 1]q
+                                                    [k]q           [j]q
+                                          ≤                  −
+                                                  [n + 1]q       [n + 1]q
+                                                                                        α1
+                                                     [k]q        [k]q − 1q q k [k + 1]q
+                                          ≤                 −
+                                                  [n + 1]q              [n + 1]q
+                                                                   α1                    α1
+                                                    q k−α [k + 1]q          q k−α [n + 1]q
+                                          =                             ≤
+                                                        [n + 1]q                [n + 1]q
+                                                        1
+                                          ≤               1− 1
+                                                               ,
+                                                  [n + 1]q α
+                                              1
+where k ≥ α. Because, if k < α then q k−α = qα−k ≥ 1.
+                                                                          α1
+   Subcase b). Assume now that k ≥ j + 2 and [k + 1]q − q k [k + 1]q           ≥ [j + 1]q . Let’s define a function
+                                             α1
+gα,q as gα,q (k) := [k + 1]q − q k [k + 1]q . It can easily be shown that the function gα,q is increasing
+on the interval [0, 1] . To show this, after simple calculations, we get
+                                                              k
+                                                                       1            1
+                                                                                       
+                          gα,q (k + 1) − gα,q (k) ≥ q k+1 − q α [k + 2]qα − [k + 1]qα .
+                                                                               1                     α1
+                                                                             α−1 α           α−2
+Now, since α = 2, 3, ... then if we denote the number Hα,q as Hα,q := [k + 2]q      + [k + 2]q [k + 1]q +
+                          1               1
+                      α−2 α              α−1 α
+... + [k + 2]q [k + 1]q        + [k + 1]q       , Then we get Hα,q ≥ 1. Therefore, we have
+
+                                                               k
+                                                                         1          1
+                                                                                       
+                         g (k + 1) − g (k) ≥         q k+1 − q α [k + 2]qα − [k + 1]qα
+                                                                         1          1
+                                                                                       H
+                                                               k                           α
+                                              =      q k+1 − q α [k + 2]qα − [k + 1]qα
+                                                                                          Hα
+                                                               k [k + 2]q − [k + 1]q
+                                              =      q k+1 − q α
+                                                                         Hα
+                                                               k                        k
+                                                                                           !
+                                                                  k+1
+                                                             q αq                     q α
+                                              =      q k+1 −           = q k+1 1 −
+                                                               Hα,q                  Hα,q
+                                                                      
+                                                                    1
+                                              ≥      q k+1 1 −           > 0.
+                                                                  Hα,q
+                                                                                                       
+It follows that there exists a maximum value k̄ ∈ {1, 2, ..., n}, satisfying the inequality k̄ + 1 q −
+             α1                                                                                    α1
+  q k̄ k̄ + 1 q     < [j + 1]q . Let k̃ = k̄ + 1, then for all k ≥ k̃, we have [k + 1]q − q k [k + 1]q      ≥
+[j + 1]q .Since gα,q is increasing, and because the hypothesis is k ≥ j + 2 it is easy to see that k̃ > j + 1
+and so k̃ ≥ j + 2. Also, from 3.2 we have
+                                                            h        i     
+                                                               k̃ + 1
+                                                                       q
+                          M k̃+1,n,j (x; q) = mk̃+1,n,j (x)             − x
+                                                                           
+                                                              [n + 1]q
+                                                                                 
+                                                     k̄ + 1 q                 k̄ + 1 q         [j]q
+                                              ≤                  −x≤                     −              .
+                                                     [n + 1]q               [n + 1]q         [n + 1]q
+8                                              SEZİN ÇİT AND OGÜN DOĞRU
+
+
+Thus, since
+                                                                          α1
+                                       [j]q > k̄ + 1 q − q j − q k̄ k̄ + 1 q
+                                                   
+                                                                                 ,
+we can write
+                                                                                                   α1
+                                                                       k̄ + 1 q − q j − q k̄ k̄ + 1 q
+                                                                          
+                                                   k̄ + 1 q
+                       M k̃+1,n,j (x; q)    ≤               −
+                                                  [n + 1]q                                [n + 1]q
+                                                                   α1                                  1
+                                                  q j + q k̄ k̄ + 1 q                     q j + [n + 1]qα
+                                            =                                         ≤
+                                                         [n + 1]q                               [n + 1]q
+                                                              1
+                                                  2 [n + 1]q  α
+                                                                               2
+                                            ≤                     =                     1   .
+                                                   [n + 1]q             [n + 1]q
+                                                                                     1− α
+
+
+Lemma 3.3, (i), indicates that
+                           M k̃+1,n,j (x; q) ≥ M k̃+2,n,j (x; q) ≥ ... ≥ M n,n,j (x; q)
+                                                                        n                        o
+                                                    2
+is satisfied. Thus, we obtain M k,n,j (x; q) ≤        1− 1 for  all k ∈   k̃ + 1, k̃ + 2, ..., n  .
+                                                      [n+1]q      α
+                                                                                                                        
+                                                                                                                      2
+                                                                                                               2 1+ qn+1
+    Thereby, we obtain in both subcases, by Lemma 3.1, (i) too, Mk,n,j (x; q) ≤                                     1−− 1
+                                                                                                                             .
+                                                                                                                  [n]q  α
+                                                                              α1
+    Case 3). Subcase a). Assume first that [k]q + q k−1 [k]q                        ≥ [j]q . Then we have
+                                                                                         !
+                                                                                   [k]q
+                          M k,n,j (x; q) =       mk,n,j (x; q) x −
+                                                                              [n + 1]q
+                                                 [j + 1]q              [k]q           [j]q + q j           [k]q
+                                           ≤                −                   =                   −
+                                                 [n + 1]q      [n + 1]q     [n + 1]q      [n + 1]q
+                                                                     α1
+                                                 [k]q + q k−1 [k]q        + qj       [k]q
+                                           ≤                                   −
+                                                           [n + 1]q               [n + 1]q
+                                                              α1
+                                                                                   1
+                                                   q k−1 [k]q      + qj    [n + 1]qα + 1
+                                           =                             ≤
+                                                       [n + 1]q               [n + 1]q
+                                                       2
+                                           ≤              1− 1
+                                                                .
+                                                  [n + 1]q α
+                                                                                α1
+    Subcase b). Assume now that k ≤ j − 2 and [k]q + q k−1 [k]q                       < [j]q . Let k̄ ∈ {0, 1, 2, ..., n} be
+                                                     α1
+the minimum value such that k̄ q + q k̄−1 k̄ q
+                                                                                                                   
+                                                            ≥ [j]q . Let k̃ = k̄ − 1. We can write that k̄ − 1 q +
+               α1
+ q k̄−2 k̄ − 1 q
+       
+                     < [j]q . Because the hypothesis is k ≤ j − 2 it is easy to see that k̃ ≤ j − 2. Also, we get
+                                                                                       !
+                                                                                k̄ − 1 q
+                           M k̄−1,n,j (x; q) = mk̄−1,n,j (x; q) x −
+                                                                               [n + 1]q
+                                                                                            
+                                                         k̄ − 1 q       [j + 1]q         k̄ − 1 q
+                                             ≤ x−                    ≤               −
+                                                       [n + 1]q         [n + 1]q       [n + 1]q
+                                                                         
+                                                            j       k̄ − 1 q
+                                                 [j]q + q
+                                             ≤                −              .
+                                                 [n + 1]q         [n + 1]q
+Since
+                                                                   α1
+                                             [j]q ≤ k̄ q + q k̄−1 k̄ q
+                                                    
+                                                                          ,
+                                                                                                                  9
+
+
+we see that
+                                                                      α1
+                                                 k̄ q + q j + q k̄−1 k̄ q
+                                                                                                  
+                                                                                               k̄ − 1 q
+                      M k̃−1,n,j (x; q)   ≤                                               −
+                                                            [n + 1]q                          [n + 1]q
+                                                                       α1                               1
+                                                q j + q k̄−1 + q k̄−1 k̄ q                    2 + [n + 1]qα
+                                          =                                               ≤
+                                                                [n + 1]q                         [n + 1]q
+                                                          3
+                                          ≤                    1− α1 .
+                                                     [n + 1]q
+
+By Lemma 3.3, (ii) , it follows that M k̃−1,n,j (x; q) ≥ M k̃−2,n,j (x; q) ≥ ... ≥ M 0,n,j (x; q) . Thus we
+                  n                      o
+obtain for all k ∈ 0, 1, ..., k̃ − 1, k̃
+                                                                 3
+                                          M k,n,j (x; q) ≤          1− α1 .
+                                                            [n + 1]q
+
+Therefore, in both subcases, by Lemma 3.1, (ii), we get
+                                                                           3
+                                          Mk,n,j (x; q) ≤                     1− α1 .
+                                                                   [n + 1]q
+
+As a result, the inequation (4.2) is satisfied for all k, j ∈ {0, 1, 2, ..., n} , n ∈ N and x ∈ [0, 1] . So, we have
+desired result.                                                                                                   
+
+Corollary 4.1.
+           q In [8], the order of approximation for nonlinear max-product q-Bernstein operators was
+found as 1/ [n]q by means of modulus of continuity. However, due to Theorem 4.1, we proved that
+                                              1− 1                                               1− 1
+the order of approximation is 1/ [n + 1]q α . For big enough α, 1/ [n + 1]q α tends to 1/ [n + 1]q . As a
+result, since 1 − α1 ≥ 12 for α = 2, 3, ..., this selection of α improving the order of approximation.
+
+                                     5. A-Statistical Approximation
+   Firstly, let’s recall some of the statistical convergence concepts that Fast examined in [13]. Let’s
+consider that the A := (ank ) is infinite summability matrix. For a given sequence x = (xk ), the A-
+transform of x, denoted by (Ax = (Ax)n ), is defined as
+                                                                 ∞
+                                                                 X
+                                                (Ax)n :=               ank xk ,
+                                                                 k=1
+
+provided the series that converges for each n·A is said to be regular if limn (Ax)n = L whenever lim x = L
+[16]. Assume that A is a regular summability matrix that is non-negative. Then x is A-statistically
+convergent to L if for every ǫ > 0,
+                                                 X
+                                           lim           ank = 0
+                                                 n
+                                                       k:|xk −L|≥ǫ
+
+   and we write stA − lim x = L [14]. In actuality, x is A-statistically convergent to L if and only if, for
+every ǫ > 0, δ A (k ∈ N : |xk − L| ≥ ǫ) = 0, whereP δ A (K) indicates the A-density of the subset K of the
+                                                      ∞
+natural numbers, and is given by δ A (K) := limn k=1 ank χK (k) , provided the limit exists, where χK is
+the characteristic function of K. A-statistical convergence simplifies to statistical convergence if A = C1 ,
+the Cesáro matrix of order one [13]. Moreover, A-statistical convergence and ordinary convergence
+coincide when A = I, the identity matrix, is used.
+   Using the concept of statistical convergence, Gadjiev and Orhan [15] proved the Korovkin type the
+conclusion for any sequence of positive linear operators; nevertheless, it also holds true for A-statistical
+convergence (see [11]). Notice that Duman examined the max-product operators’ statistical convergence
+in [12].
+   Now, let A = (ank ) be a nonnegative regular summability matrix. Then replacing q in (1.1) by a
+sequence (qn ) ,
+10                                             SEZİN ÇİT AND OGÜN DOĞRU
+
+
+
+                                                                                         1
+                              0 < qn < 1, stA − lim qnn = 1 and stA − lim                    = 0.                       (5.1)
+                                                     n                             n   [n]qn
+For example, take A = C1 , the Cesáro matrix of order one, and define the sequence (qn ) by
+                                                 if n = m2 , (m = 1, 2, ...)
+                                  
+                                         0,
+                             qn =
+                                     1 − e n , if n 6= m2 .
+                                            −n
+
+
+                      n
+   Since 1 ≥ 1 − e n      ≥ 1−e−n , and the C1 - density (or natural density) of the set of all squares is zero,
+                    −n
+
+
+                                                                                               r
+stA − limn qnn = 1. On the other hand, if n 6= m2 then, for r = 0, 1, ..., n − 1, qnr = 1 − e n    ≥ 1 − r en .
+                                                                                             −n             −n
+
+
+
+Hence, if n 6= m2 then, [n]qn = 1+qn +...+qnn−1 ≥ n− n(n−1) e                                      1
+                                                                              −n
+
+                                                        2     n . This guarantees that stA −limn [n]               qn
+                                                                                                                        = 0.
+But, (qn ) does not ordinary converge.
+    Additionally, statistical convergence of max-product q-Bernstein operators was studied by Duman in
+[8]. However, since we found a better order of approximation in Theorem 4.1 than in Theorem 8 in [8], we
+will improve the approximation with the A-statistical convergence theorem we will give in this section.
+Theorem 5.1. Let A = (ank ) be a non-negative regular summability matrix and (qn ) be a sequence
+satisfying (5.1). Then for every f ∈ C+ [0, 1] we obtain
+                                                            !
+                                                       (M)
+                                  stA − lim       sup Bn,q (f ) (x) − f (x)             = 0.
+                                           n     x∈[0,1]
+
+Proof. Let f ∈ C+ [0, 1] . Using the monotonicity of the modulus of continuity, supremum over x ∈ [0, 1],
+and replacing q with (qn ), we get from Theorem 4.1 that for every n ∈ N,
+                                                                                    
+                                                                   
+                                                                2               1
+                 Enq := sup |Bn,qn (f ) (x) − f (x)| ≤ 4 1 + n+1 ω f ; 1− 1  .                   (5.2)
+                          x∈[0,1]                             qn             [n]qn α
+So, it is enough to prove
+                                                    stA − lim Enq = 0.
+                                                               n
+The condition in hypothesis (5.1) implies that
+                                                                   1
+                                                  stA − lim       1− 1
+                                                                           = 0.
+                                                           n
+                                                               [n]qn α
+Then we have                                                                 
+                                                                       1
+                                            stA − lim ω f ;           1− 1
+                                                                              =0                                       (5.3)
+                                                     n
+                                                                   [n]qn α
+Therefore, the proof is completed from (5.1), (5.2) and (5.3).                                                             
+   Notice that A-statistical approximation result includes the classical ones by choosing as the identity
+matrix I.
+   Supporting/Supporting Organizations: No grants were received from any public, private or non-
+profit organizations for this research.
+   Author’s contributions: All authors contributed equally to the writing of this paper. All authors
+read and approved the final manuscript.
+   Availability of data and materials: Not applicable.
+
+                                                      References
+ [1] Bede, B., Coroianu, L., & Gal, S. G. (2009). Approximation and shape preserving properties of the Bernstein operator of
+     max-product kind. International Journal of Mathematics and Mathematical Sciences, volume 2009, Article ID 590589,
+     26 pages. doi:10.1155/2009/590589.
+ [2] Bede, B., Coroianu, L., & Gal, S. G. (2010). Approximation and shape preserving properties of the nonlinear Favard-
+     Szász-Mirakjan operator of max-product kind. Filomat, 24(3), 55-72.
+ [3] Bede, B., Coroianu, L., & Gal, S. G. (2016). Approximation by Max-Product Type Operators. Springer International
+     Publishing, Switzerland.
+ [4] Bede, B., & Gal, S. G. (2010). Approximation by Nonlinear Bernstein and Favard-Szász-Mirakjan operators of max-
+     product kind. Journal of Concrete and Applicable Mathematics, 8(2), 193-207.
+                                                                                                                         11
+
+
+ [5] Bede, B., Nobuhara, H., Dankova, M., & Di Nola, A. (2008). Approximation by pseudo-linear operators. Fuzzy Sets
+     and Systems, 159, 804-820.
+ [6] Bede, B., Nobuhara, H., Fodor, J., & Hirota, K. (2006). Max-product Shepard approximation operators. Journal of
+     Advanced Computational Intelligence and Intelligent Informatics, 10, 494-497.
+ [7] Çit, S., & Doğru, O. On better approximation order for the nonlinear Bernstein operator of max-product kind. Filomat,
+     (in press).
+ [8] Duman, O. (2016). Nonlinear Approximation: q-Bernstein Operators of Max-Product Kind. In Intelligent Mathematics
+     II: Applied Mathematics and Approximation Theory, vol 441. Springer. doi: 10.1007/978-3-319-30322-2 3.
+ [9] Lupas, A. (1987). A q-analogue of the Bernstein operator. In Seminar on Numerical and Statistical Calculus, University
+     of Cluj-Napoca, 9, 85-92.
+[10] Phillips, G. M. (1997). Bernstein polynomials based on the q-integers. Annals of Numerical Mathematics, 4, 511-518.
+[11] Duman, O. (2008). A-statistical convergence of sequences of convolution operators. Taiwanese Journal of Mathematics,
+     12(2), 523-536.
+[12] Duman, O. (2010). Statistical convergence of max-product approximating operators. Turkish Journal of Mathematics,
+     34, 501-514.
+[13] Fast, H. (1951). Sur la convergence statistique. Colloquium Mathematicum, 2, 241-244.
+[14] Freedman, A. R., & Sember, J. J. (1981). Densities and summability. Pacific Journal of Mathematics, 95(2), 293-305.
+[15] Gadjiev, A. D., & Orhan, C. (2002). Some approximation theorems via statistical convergence. Rocky Mountain Journal
+     of Mathematics, 32(1), 129-138.
+[16] Hardy, G. H. (1949). Divergent series. Oxford University Press.
+
+   Department of Mathematics, Faculty of Science, Gazi University, Ankara, Turkey
+   Email address: sezincit@gazi.edu.tr
+
+   Department of Mathematics, Faculty of Science, Gazi University, Ankara, Turkey
+   Email address: ogun.dogru@gazi.edu.tr
+

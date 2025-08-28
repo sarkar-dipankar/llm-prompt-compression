@@ -1,5 +1,7 @@
 # Selective Context: Parameter-Free Token Compression
 
+[Paper (arXiv:2502.14048)](../papers/selective-context.pdf)
+
 ## Algorithm Overview
 
 Selective Context is a parameter-free prompt compression method that offers an alternative approach to token-level compression. It quantifies token informativeness using self-information metrics and combines this with syntactic parsing to filter tokens while preserving grammatical coherence.

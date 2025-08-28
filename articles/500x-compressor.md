@@ -1,5 +1,7 @@
 # 500xCompressor: Extreme Prompt Compression via KV Values
 
+[Paper (arXiv:2408.03094)](../papers/500x-compressor.pdf)
+
 ## Algorithm Overview
 
 500xCompressor represents a breakthrough in extreme prompt compression, achieving unprecedented compression ratios from 6x to 480x. Developed by Cambridge University and accepted at ACL 2025, this method innovatively uses Key-Value (KV) values instead of embeddings to achieve extreme compression while retaining a significant portion of original model capabilities.

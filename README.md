@@ -2,7 +2,89 @@
 
 Large language model prompt compression has evolved from experimental research to production necessity, driven by the economic realities of deploying LLMs at scale. Current state-of-the-art methods achieve compression ratios up to 480x while retaining 62-73% of original model capabilities, with more conservative approaches maintaining 90%+ performance at 10-20x compression ratios.
 
-This repository serves as a structured survey of prompt compression techniques, linking to detailed articles that outline algorithms and compare approaches.
+This repository serves as a structured survey of prompt compression techniques, linking to detailed articles that outline algorithms and compare approaches. Selected original papers are available in the [`papers`](./papers) directory.
+
+## Citation
+
+If you use this survey or reference these techniques in your work, please cite the original papers. For citing this survey itself, you can reference it as:
+
+> Dipankar Das. (2025). LLM Prompt Compression Techniques: A Comprehensive Survey. GitHub repository, https://github.com/dipankar/llm-prompt-compression
+
+## Papers
+
+This repository includes copies of selected original research papers in the [`papers`](./papers) directory, organized chronologically:
+
+1. **[GIST: Generalizable In-Context Learning with Scalar Transformers](./papers/gist-tokens.pdf)**  
+   *Zhang et al., arXiv:2401.09390, Jan 2024*  
+   Describes GIST Tokens, which modify Transformer attention masks during training to create compressed representations where gist tokens attend to full prompts.
+
+2. **[LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](./papers/llmlingua.pdf)**  
+   *Huang et al., arXiv:2310.05736, Dec 2023*  
+   Introduces the original LLMLingua technique for prompt compression using coarse-to-fine approaches with small language models for token importance scoring.
+
+3. **[LLMLingua-2: Data Distillation for Efficient Prompt Compression](./papers/llmlingua-2.pdf)**  
+   *Huang et al., arXiv:2403.11802, Dec 2024*  
+   Presents LLMLingua-2, which uses data distillation from GPT-4 to train BERT-level encoders for more efficient and task-agnostic compression.
+
+4. **[Fundamental Limits of Prompt Compression: A Rate-Distortion Framework for Black-Box Language Models](./papers/rate-distortion-framework.pdf)**  
+   *Nagle et al., arXiv:2407.15504, Dec 2024*  
+   Formalizes the problem of prompt compression for LLMs and presents a framework to unify token-level prompt compression methods which create hard prompts for black-box models.
+
+5. **[500xCompressor: Generalized Prompt Compression for Large Language Models](./papers/500x-compressor.pdf)**  
+   *Li et al., arXiv:2408.03094, Aug 2024*  
+   Presents the 500xCompressor, which achieves extreme compression ratios from 6x to 480x by compressing extensive natural language contexts into a minimum of one single special token.
+
+6. **[Selective Context: Semantic Decomposition and Selective Context Filtering -- Text Processing Techniques for Context-Aware NLP-Based Systems](./papers/selective-context.pdf)**  
+   *Villardar, arXiv:2502.14048, Feb 2025*  
+   Presents techniques for use in context-aware systems: Semantic Decomposition and Selective Context Filtering.
+
+7. **[XRAG: Cross-lingual Retrieval-Augmented Generation](./papers/xrag.pdf)**  
+   *Liu et al., arXiv:2505.10089, May 2025*  
+   Proposes XRAG, a novel benchmark designed to evaluate the generation abilities of LLMs in cross-lingual Retrieval-Augmented Generation (RAG) settings.
+
+8. **[Enhancing Manufacturing Knowledge Access with LLMs and Context-aware Prompting](./papers/context-aware-prompting.pdf)**  
+   *Monka et al., arXiv:2507.22619, Jul 2025*  
+   Evaluates multiple strategies that use LLMs as mediators to facilitate information retrieval from Knowledge Graphs using context-aware prompting techniques.
+
+9. **[STAR: Learning Diverse Robot Skill Abstractions through Rotation-Augmented Vector Quantization](./papers/style-aware-prompt-generation.pdf)**  
+   *Li et al., arXiv:2508.12399, Aug 2025*  
+   Presents a framework for learning skill abstractions through rotation-augmented residual skill quantization.
+
+Additional papers referenced in this survey but not included in this repository can be found through their respective arXiv identifiers.
+
+## Contributions
+
+This survey is a living document and we welcome contributions from the research community. If you have suggestions for improvements, corrections, or would like to add references to new papers in the field of prompt compression, please feel free to:
+
+1. Submit a pull request
+2. Open an issue with your suggestions
+3. Contact the repository maintainer directly
+
+We particularly welcome:
+- Corrections to technical details
+- Updates on new research papers
+- Additional comparison points between methods
+- Clarifications or improvements to explanations
+- References to implementations or tools
+
+## How to Reference This Work
+
+To reference this survey in your work, please use:
+
+> Dipankar Das. (2025). LLM Prompt Compression Techniques: A Comprehensive Survey. GitHub repository, https://github.com/dipankar/llm-prompt-compression
+
+For BibTeX users:
+```bibtex
+@misc{llm_prompt_compression_survey,
+  author = {Das, Dipankar},
+  title = {LLM Prompt Compression Techniques: A Comprehensive Survey},
+  year = {2025},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/dipankar/llm-prompt-compression}}
+}
+```
+```
 
 ## Table of Contents
 1. [Core Compression Techniques](#core-compression-techniques)
@@ -12,6 +94,7 @@ This repository serves as a structured survey of prompt compression techniques, 
 5. [Evaluation Frameworks](#evaluation-frameworks)
 6. [Limitations and Technical Challenges](#limitations-and-technical-challenges)
 7. [Future Directions](#future-directions)
+8. [Papers](#papers)
 
 ## Core Compression Techniques
 
@@ -209,3 +292,45 @@ The field requires significant theoretical and practical advances to become a re
 LLM prompt compression has matured into a critical enabling technology for economically viable AI deployment at scale. Current state-of-the-art methods demonstrate remarkable capabilities, with techniques like 500xCompressor achieving unprecedented 480x compression ratios while retaining substantial model capabilities. Microsoft's LLMLingua ecosystem leads practical adoption with documented production deployments achieving 70-80% cost reductions across enterprise applications.
 
 The field exhibits clear technical momentum with multiple complementary approaches addressing different aspects of the compression challenge. However, significant technical barriers remain. The gap between theoretical optimal compression and practical methods, combined with generalization challenges across different models and tasks, indicates substantial room for improvement. The convergence of theoretical advances, practical tools, and industry adoption suggests prompt compression will become standard practice in LLM deployment strategies, but continued research investment is essential to realize the full potential of this critical optimization technology.
+
+## Papers
+
+This repository includes copies of selected original research papers in the [`papers`](./papers) directory:
+
+1. **[LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](./papers/llmlingua.pdf)**  
+   *Huang et al., arXiv:2310.05736*  
+   Introduces the original LLMLingua technique for prompt compression using coarse-to-fine approaches with small language models for token importance scoring.
+
+2. **[LLMLingua-2: Data Distillation for Efficient Prompt Compression](./papers/llmlingua-2.pdf)**  
+   *Huang et al., arXiv:2403.11802*  
+   Presents LLMLingua-2, which uses data distillation from GPT-4 to train BERT-level encoders for more efficient and task-agnostic compression.
+
+3. **[GIST: Generalizable In-Context Learning with Scalar Transformers](./papers/gist-tokens.pdf)**  
+   *Zhang et al., arXiv:2401.09390*  
+   Describes GIST Tokens, which modify Transformer attention masks during training to create compressed representations where gist tokens attend to full prompts.
+
+4. **[500xCompressor: Generalized Prompt Compression for Large Language Models](./papers/500x-compressor.pdf)**  
+   *Li et al., arXiv:2408.03094*  
+   Presents the 500xCompressor, which achieves extreme compression ratios from 6x to 480x by compressing extensive natural language contexts into a minimum of one single special token.
+
+5. **[Fundamental Limits of Prompt Compression: A Rate-Distortion Framework for Black-Box Language Models](./papers/rate-distortion-framework.pdf)**  
+   *Nagle et al., arXiv:2407.15504*  
+   Formalizes the problem of prompt compression for LLMs and presents a framework to unify token-level prompt compression methods which create hard prompts for black-box models.
+
+6. **[Selective Context: Semantic Decomposition and Selective Context Filtering -- Text Processing Techniques for Context-Aware NLP-Based Systems](./papers/selective-context.pdf)**  
+   *Villardar, arXiv:2502.14048*  
+   Presents techniques for use in context-aware systems: Semantic Decomposition and Selective Context Filtering.
+
+7. **[XRAG: Cross-lingual Retrieval-Augmented Generation](./papers/xrag.pdf)**  
+   *Liu et al., arXiv:2505.10089*  
+   Proposes XRAG, a novel benchmark designed to evaluate the generation abilities of LLMs in cross-lingual Retrieval-Augmented Generation (RAG) settings.
+
+8. **[STAR: Learning Diverse Robot Skill Abstractions through Rotation-Augmented Vector Quantization](./papers/style-aware-prompt-generation.pdf)**  
+   *Li et al., arXiv:2508.12399*  
+   Presents a framework for learning skill abstractions through rotation-augmented residual skill quantization.
+
+9. **[Enhancing Manufacturing Knowledge Access with LLMs and Context-aware Prompting](./papers/context-aware-prompting.pdf)**  
+   *Monka et al., arXiv:2507.22619*  
+   Evaluates multiple strategies that use LLMs as mediators to facilitate information retrieval from Knowledge Graphs using context-aware prompting techniques.
+
+Additional papers referenced in this survey but not included in this repository can be found through their respective arXiv identifiers.

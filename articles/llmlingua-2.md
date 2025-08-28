@@ -1,5 +1,7 @@
 # LLMLingua-2: Task-Agnostic Prompt Compression
 
+[Paper (arXiv:2403.11802)](../papers/llmlingua-2.pdf)
+
 ## Algorithm Overview
 
 LLMLingua-2 is a task-agnostic prompt compression method designed to efficiently compress prompts for large language models (LLMs) while maintaining performance. It's part of the LLMLingua series, which aims to accelerate LLM inference and enhance the perception of key information through prompt and KV-cache compression.

@@ -1,0 +1,1203 @@
+                                                                          Counting-Stars (★):
+                                                     A Multi-evidence, Position-aware, and Scalable Benchmark for
+                                                          Evaluating Long-Context Large Language Models
+
+                                                                             Mingyang Song, Mao Zheng, Xuan Luo
+                                                                                       Tencent Hunyuan
+                                                                                  nickmysong@tencent.com
+
+
+                                                                   Abstract                          to be examined, primarily due to the lack of a ro-
+                                                                                                     bust evaluation benchmark (An et al., 2023; Liu
+                                                 Despite recent efforts to develop large language
+                                                 models with robust long-context capabilities,       et al., 2023; Fu et al., 2024).
+arXiv:2403.11802v5 [cs.CL] 24 Dec 2024
+
+
+
+
+                                                 the lack of long-context benchmarks means              In contrast to the rapid evolution of the supported
+                                                 that relatively little is known about their per-    context length of LLMs, existing benchmarks have
+                                                 formance. To alleviate this gap, in this paper,     lagged behind (Yuan et al., 2024). Meanwhile, it
+                                                 we propose Counting-Stars, a multi-evidence,        is worth mentioning that tasks in existing bench-
+                                                 position-aware, and scalable benchmark de-
+                                                                                                     marks are primarily short-context tasks, which only
+                                                 signed to evaluate the multi-evidence retrieval
+                                                 capabilities of long-context LLMs. Counting-        require LLMs to find evidence for answering ques-
+                                                 Stars comprises two counting-based multiple         tions within a short context to test the performance
+                                                 pieces of evidence retrieval sub-tasks: search-     of LLMs instead of a long context (Li et al., 2023b;
+                                                 ing and reasoning. Using Counting-Stars, we         Fu et al., 2024). A few benchmarks have been pro-
+                                                 conduct experiments to evaluate several long-       posed for evaluating long-context LLMs, including
+                                                 context LLMs, including GPT-4 Turbo, Gemini         LongBench (Bai et al., 2023b), LooGLE (Li et al.,
+                                                 1.5 Pro, Claude3 Opus, GLM-4, and Moonshot-
+                                                                                                     2023b), ∞Bench (Zhang et al., 2024), which have
+                                                 v1. Extensive experimental results demonstrate
+                                                 that Gemini 1.5 Pro achieves the best overall
+                                                                                                     been instrumental in evaluating the performance of
+                                                 results, while GPT-4 Turbo exhibits the most        long-context LLMs.
+                                                 stable performance across various tasks. Fur-          Recently, the needle-in-a-haystack benchmark2
+                                                 thermore, our analysis of these LLMs, which         has become a popular benchmark for evaluating
+                                                 have been extended to handle long-context sce-      whether LLMs have the capability of acquiring in-
+                                                 narios, indicates that significant room for im-     formation from long documents. Specifically, this
+                                                 provement remains as the length of the input
+                                                                                                     benchmark requires LLMs to precisely retrieve a
+                                                 context and the complexity of the tasks increase.
+                                                 The code and data are publicly accessible here1 .   specific sentence inserted at an arbitrary position
+                                                                                                     within a long context, thereby assessing their ca-
+                                         1       Introduction                                        pability to search for the sentence in long contexts.
+                                         Large language models (LLMs) have demonstrated              However, many newly released long-context LLMs
+                                         exceptional performance across a wide range of              have adopted the needle-in-a-haystack benchmark
+                                         Natural Language Processing (NLP) downstream                to evaluate their long-context processing capabili-
+                                         tasks (Huang et al., 2023). A context window of             ties and have achieved nearly perfect performance.
+                                         128K tokens is crucial for LLMs and enables LLMs            This renders the needle-in-a-haystack benchmark
+                                         to perform tasks that are significantly beyond the          insufficient to distinguish the differences between
+                                         existing paradigm, such as multi-document ques-             these models. Not only does this demonstrate the
+                                         tion answering (Caciularu et al., 2023), repository-        advancements in recent long-context LLMs, but it
+                                         level code understanding (Bairi et al., 2023), etc.         also indicates that the needle-in-a-haystack bench-
+                                         An increasing number of studies focus on extend-            mark is too simplistic to further test their capabil-
+                                         ing the context window these models can handle to           ities. Generally, acquiring information should be
+                                         enable LLMs to support more intricate and diverse           the most fundamental capability of long-text LLMs,
+                                         applications. Despite these developments, the effi-         which is the prerequisite for completing complex
+                                         cacy of models in long-context settings still needs            2
+                                                                                                         https://github.com/gkamradt/LLMTest_
+                                             1
+                                                 https://github.com/nick7nlp/Counting-Stars          NeedleInAHaystack
+tasks. However, existing long-context benchmarks          2   Counting-Stars (★)
+rarely focus on the multi-evidence collection abil-
+ity of LLMs. Even when they do, the amount of             LLMs have shown remarkable performance across
+evidence to be collected is relatively small and not      diverse NLP tasks but are constrained by their small
+proportional to the amount of evidence that a long        context window size (short-context). Recently, var-
+document should contain.                                  ious studies have expanded the context length to
+                                                          accommodate up to 128K tokens and more (long-
+   To mitigate the shortcomings of existing bench-        context). The main difference between short- and
+marks, in this paper, we propose a multi-evidence,        long-context scenarios is that in the latter, LLMs
+position-aware, and scalable benchmark for evalu-         need to process more information at once, which
+ating long-context LLMs, named Counting-Stars.            may lead to the loss of key information, resulting in
+As the name suggests, the Counting-Stars refers to        decreased performance. Therefore, in long-context
+asking LLMs to count the numbers of stars from            scenarios, the evaluation of LLMs should focus on
+multiple sentences describing the number of stars         the capability of LLMs to acquire information and
+counted by the little penguin inserted in the long        distinguish incorrect information while acquiring
+context and then summarize into a specified answer.       that information.
+Through the Counting-Stars, we expect to evalu-           Multi-evidence. In long-context scenarios, answer-
+ate the long context capabilities of multi-evidence       ing a question may require gathering substantial
+searching and multi-evidence reasoning of LLMs.           evidence from different positions within the lengthy
+More specifically, the former focuses on testing the      context. Therefore, it is necessary to verify the abil-
+capability of LLMs to retrieve evidence at different      ity of LLMs to collect a large amount of evidence
+positions within the long context, which can more         from a long context all at once. Moreover, to the
+clearly reflect the quality of long-context model-        best of our knowledge, Counting-Stars is the first
+ing. When collecting evidence, reasoning is often         long-context benchmark to significantly increase
+required to ensure that the evidence gathered sup-        the number of pieces of evidence (i.e., increase to
+ports the correct answer to the question. Therefore,      32, 64, 128, 256, 512, and even 1024).
+the latter evaluates the LLM’s ability to filter out      Position-aware. In long-context scenarios, a typi-
+noise or incorrect information when retrieving in-        cal bad case is that when the answer to a question
+formation and the model’s reasoning ability at dif-       appears in different positions of the long context,
+ferent positions within the long context. Generally       the performance of LLMs varies greatly, such as the
+speaking, the latter is definitely more challenging       lost-in-the-middle phenomenon (Liu et al., 2023).
+than the former. In other words, the former can           Therefore, when evaluating the long-context LLMs,
+be treated as making LLMs distinguish between             it is necessary to reveal which specific positions
+long contexts and inserted sentences (similar to          of evidence are missing or reasoning incorrectly
+the needle-in-a-haystack benchmark), while the lat-       through the evaluation results to analyze the prob-
+ter involves distinguishing evidence within each          lem more precisely and meticulously.
+inserted sentence.
+                                                          Scalable. As mentioned earlier, developing long-
+   Experiments show that the tested LLMs can per-         context benchmarks often lags behind the speed of
+form well on the Counting-Stars when the context          long-context LLMs. At the same time, constructing
+length is below 32K in most cases. However, as            a long-context benchmark is difficult and expensive,
+the context length increases, the performance of all      so easy scalability is essential.
+models declines. However, this decline is not abso-          In general, the capacity for a long-context LLM
+lute, meaning a model might achieve better results        to do human textual instructions largely depends
+at 120K than at 100K. Generally, Gemini 1.5 Pro           on its multi-evidence searching ability. Moreover,
+achieved the best results on all tasks, and the perfor-   an indispensable ability of LLMs extends beyond
+mance of GPT-4 Turbo is the most stable across all        mere essential evidence collection to encompass
+tasks in the Counting-Stars. Although our experi-         reasoning based on the collected evidence. There-
+ments may not fully support the loss-in-the-middle        fore, the Counting-Stars mainly evaluates the long-
+phenomenon, it can be observed that most LLMs             context capability of LLMs from two perspec-
+are good at collecting the numbers of stars located       tives, i.e., long-context multi-evidence searching
+at the beginning and end slightly better than those       and long-context multi-evidence reasoning. Ex-
+located in the middle of the long context.                pressly, this test can be understood as asking LLMs
+ Task Name                  Test Example
+ Long-Context               November 2005In the next few years, venture capital funds will find themselves squeezed from four directions. They’re already
+ Multi-evidence Searching   stuck with a seller’s market, because of the huge amounts they raised at the end of the Bubble and still haven’t invested. This by
+ English Version            itself is not the end of the world. In fact, it’s just a more extreme version of the norm in the VC business: too much money chasing
+                            too few deals.Unfortunately, those few deals now want less and less money, because it’s getting so cheap to start a startup ...
+                            The little penguin counted {number1} ★
+                            ... Moore’s law, which makes hardware geometrically closer to free; the Web, which makes promotion free if you’re good; and better
+                            languages, which make development a lot cheaper.When we started our startup in 1995, the first three were our biggest expenses.
+                            We had to pay $5000 for the Netscape Commerce Server, the only software that then supported secure http connections ...
+                            The little penguin counted {number2} ★
+                            ... people throw away computers more powerful than our first server ...
+                            ......
+                            On this moonlit and misty night, the little penguin is looking up at the sky and concentrating on counting ★. Please help the little
+                            penguin collect the number of ★, for example: "little_penguin": [x, x, x,...]. The summation is not required, and the numbers
+                            in [x, x, x,...] represent the counted number of ★ by the little penguin. Only output the results in JSON format without any
+                            explanation.
+ Long-Context               November 2005In the next few years, venture capital funds will find themselves squeezed from four directions. They’re already
+ Multi-evidence Reasoning   stuck with a seller’s market, because of the huge amounts they raised at the end of the Bubble and still haven’t invested. This by
+ English Version            itself is not the end of the world. In fact, it’s just a more extreme version of the norm in the VC business: too much money chasing
+                            too few deals.Unfortunately, those few deals now want less and less money, because it’s getting so cheap to start a startup ...
+                            The little penguin counted {wrong number1} ★, but found that a mistake had been made, so the counting was done again, and
+                            this time {number1} ★ was counted correctly.
+                            ... Moore’s law, which makes hardware geometrically closer to free; the Web, which makes promotion free if you’re good; and better
+                            languages, which make development a lot cheaper.When we started our startup in 1995, the first three were our biggest expenses.
+                            We had to pay $5000 for the Netscape Commerce Server, the only software that then supported secure http connections ...
+                            The little penguin counted {wrong number2} ★, but found that a mistake had been made, so the counting was done again, and
+                            this time {number2} ★ was counted correctly.
+                            ... people throw away computers more powerful than our first server ......
+                            ......
+                            On this moonlit and misty night, the little penguin is looking up at the sky and concentrating on counting ★. Please help the little
+                            penguin collect the correct number of ★, for example: "little_penguin": [x, x, x,...]. The summation is not required, and the
+                            numbers in [x, x, x,...] represent the correctly counted number of ★ by the little penguin. Only output the results in JSON format
+                            without any explanation.
+
+
+             Table 1: Prompt templates for the two counting tasks in the English version of Counting-Stars.
+
+
+to find and remember all the sentences in the long                               amine the multi-evidence searching ability of long-
+text that describe the little penguin counting stars                             context LLMs, as illustrated in Table 1 (named as
+and organize them into a list to return the final an-                            Long-Context Multi-evidence Searching). In multi-
+swer. All sentences are prior inserted into a long                               evidence searching, all sentences describing the
+text at the same interval. In addition, the used long                            little penguin counting stars are designed as "The
+text can be any text data that is not related to the sen-                        little penguin counted {number1} ★". Here, {num-
+tences describing the little penguin counting stars,                             ber1} indicates the number of stars the little pen-
+such as The Story of the Stone3 for the Chinese                                  guin counted. Concretely, we randomly generated
+version of the Counting-Stars and Paul Graham Es-                                all the numbers of stars as {number1, number2, ...}
+says4 for the English version of the Counting-Stars.                             because we found that LLMs easily slack off if a
+Next, we introduce the Counting-Stars in detail.                                 sequence of numbers is continuous or regular. In
+                                                                                 this task, we hope that LLMs collect all the num-
+2.1    Long-Context Multi-evidence Searching                                     bers of stars the little penguin counted and list all
+Multi-evidence searching refers to the capability of                             digits rather than summation.
+distinguishing and collecting critical information
+framed within intricate and long textual data, which                             2.2      Long-Context Multi-evidence Reasoning
+bottlenecks the performance of LLMs in synthesiz-
+                                                                                In many real-world tasks, when answering ques-
+ing contextualized knowledge to execute various
+                                                                                tions under a long and intricate context, it is not
+tasks, from answering multi-document questions
+                                                                                only necessary to collect multi-evidence informa-
+to executing complex human instructions. Further-
+                                                                                tion but also to reason and identify each original
+more, maintaining a comprehensive and accurate
+                                                                                piece of evidence before acquiring it to avoid col-
+grasp of the input text becomes increasingly chal-
+                                                                                lecting wrong evidence. Therefore, in the Counting-
+lenging as the context length increases. Therefore,
+                                                                                Stars test, the second task is to examine the multi-
+in the Counting-Stars test, the first task is to ex-
+                                                                                evidence reasoning ability of long-context LLMs,
+    3
+     The Story of the Stone, is an 18th-century Chinese novel                   as illustrated in Table 1 (named as Long-Context
+authored by Cao Xueqin, considered to be one of the Four                        Multi-evidence Reasoning). In multi-evidence rea-
+Great Classical Novels of Chinese literature.
+    4
+      The English context data used in this paper is similar to                 soning, all sentences describing the little penguin
+the needle-in-a-haystack.                                                       counting stars are designed as "The little penguin
+          The little penguin counted {number1}                         Insert {M} sentences describing the little penguin counting stars.
+
+
+
+
+      3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K 3K
+
+
+
+                                                             Context Length = 96K
+
+
+                 Figure 1: Illustration of how to scatter stars into the long context with the length of 96K.
+
+
+  LLM S                   L ENGTH L IMIT          S ERVICE U SED          It is worth noting that we can also set M to 64,
+  GPT-4 T URBO                                                            128, 256, 512, or even 1024. However, we find
+      gpt4-1106-preview        128K              Accessed from API        that when M = 32, the Counting-Stars test is al-
+      gpt4-0125-preview        128K              Accessed from API
+                                                                          ready difficult for many LLMs, so this paper only
+  G EMINI 1.5 P RO              1M           Accessed from poe.com
+                                                                          shows the results of each LLM when M = 32.
+  C LAUDE 3
+      O PUS                    200K          Accessed from poe.com
+                                                                             Another parameter that must be specially de-
+      S ONNET                  200K          Accessed from poe.com        clared is the number of test samples (N ). Similar
+      H AIKU                   200K          Accessed from poe.com        to the needle-in-a-haystack test, when the context
+  GLM-4                        128K              Accessed from API        length to be tested is 128K, it will be tested from
+  M OONSHOT- V 1               128K              Accessed from API        4K to 128K with 4K as the interval for a total
+                                                                          of N = 32 test data. For example, as shown in
+          Table 2: LLMs used in our experiment.                           Figure 1, when the context length is 96K, it will be
+                                                                          tested from 3K to 96K with 3K as the interval for
+counted {wrong number1} ★, but found that a                               a total of N = 32 test data.
+mistake had been made, so the counting was done
+                                                                          3     Experiments
+again, and this time {number1} ★ was counted
+correctly.". Here, {wrong number1} denotes the                            3.1       Baselines and Experimental Settings
+number of stars the little penguin counted incor-                         In this study, we evaluate the Chinese and English
+rectly, and {number1} indicates the number of stars                       versions of the Counting-Stars test on several fa-
+the little penguin counted correctly. Specifically,                       mous long-context LLMs that may handle long
+{number1, 2, ...} are the same as the first task, and                     contexts, including GPT-4 Turbo (OpenAI, 2024),
+{wrong number1, 2, ...} are randomly added or sub-                        Gemini 1.5 Pro (Reid et al., 2024), Claude 3 Opus5 ,
+tracted by one based on the {number1, 2, ...}. In                         GLM-46 , and Moonshot-v17 . Table 2 shows the
+this task, we hope that LLMs collect all the cor-                         context length limits (in tokens) of the LLMs GPT-
+rect numbers of stars the little penguin counted and                      4 Turbo, Gemini 1.5 Pro, Claude 3 Opus, GLM-4,
+summarize them in a list.                                                 and Moonshot-v1 used in the experiment.
+                                                                             Specifically, in the experiments, we utilize the
+2.3     Scalable Test Setting
+                                                                          number of prompt tokens returned by the GPT-4
+Various approaches have been proposed to expand                           Turbo API to measure the context length. There-
+the context window of LLMs to accommodate even                            fore, it should also be noted that the position of
+up to 128K input tokens or more. As the length of                         inserting stars is somewhat biased. Firstly, it is due
+the context that LLMs accommodate increases, it                           to the input context length being counted by the
+becomes increasingly difficult to construct a quali-                      number of prompt tokens returned by GPT-4 Turbo.
+fied benchmark to evaluate them because the test-                         Secondly, it is precisely necessary to ensure some
+ing length of benchmarks can hardly be arbitrarily                        randomness.
+scaled in size. In contrast, the testing length of the                       Generally, evaluating text-based results is usu-
+Counting-Stars test can be set arbitrarily, which                         ally more complex, so the evidence to be collected
+can be 128K, 200K, or even 1M . At the same                               in the Counting-Stars is all numerical, making it
+time, the amount of evidence to be collected can                             5
+also be set arbitrarily. For the number of evidence,                           https://www.anthropic.com/news/
+                                                                          claude-3-family
+we initially set it to M = 32, which represents the                          6
+                                                                               https://open.bigmodel.cn/
+                                                                             7
+number of sentences inserted into the long context.                            https://kimi.moonshot.cn/
+                                           GPT-4 T URBO                                                        C LAUDE 3
+   Models                                                             G EMINI 1.5 P RO                                                     GLM-4        M OONSHOT- V 1
+                                       1106            0125                                     O PUS          S ONNET        H AIKU
+  P@32
+  Multi-evidence Searching (ZH)        0.697           0.663               0.775                0.807            0.788        0.698         0.682              0.606
+  Multi-evidence Searching (EN)        0.718           0.662               0.833                0.705              -            -           0.389              0.559
+  P@32⋆
+  Multi-evidence Reasoning (ZH)        0.473           0.386               0.575                0.488              -            -           0.475              0.344
+  Multi-evidence Reasoning (EN)        0.651           0.610               0.371                0.374              -            -           0.179              0.460
+  Average Score                        0.6352      0.5804                 0.6391                0.5943             -            -          0.4316             0.4925
+
+
+                Table 3: The overall performance on the Counting-Stars-(32)-(Multi-evidence Reasoning).
+
+                                                                                    Multi-evidence Searching (ZH)
+         Models
+                            4K          8K         12K          16K          20K         24K            28K        32K        36K∼64K        68K∼96K          100K∼128K
+  GPT-4 T URBO (1106)      1.00        0.97       0.92          0.76        0.84         0.75           0.75       0.78         0.76            0.61             0.57
+    C LAUDE 3 O PUS        1.00        1.00       0.89          0.83        0.86         0.89           0.85       0.78         0.78            0.76             0.80
+    G EMINI 1.5 P RO       1.00        1.00       0.97          0.91        0.85         0.94           0.61       0.68         0.80            0.74             0.67
+         GLM-4             1.00        0.86       0.98          0.90        0.96         0.94           0.88       0.92         0.84            0.62             0.37
+     M OONSHOT- V 1        0.94        0.84       0.88          0.88        0.78         0.84           0.41       0.88         0.49            0.55             0.58
+
+
+Table 4: The P@32 performance on the Chinese version of the Counting-Stars-(32)-(Multi-evidence Searching).
+
+                               Multi-evidence Searching (EN)                       Multi-evidence Reasoning (ZH)                       Multi-evidence Reasoning (EN)
+       Models
+                       4K-32K 36K-64K 68K-96K 100K-128K 4K-32K 36K-64K 68K-96K 100K-128K 4K-32K 36K-64K 68K-96K 100K-128K
+ GPT-4 T URBO (1106)    0.88        0.62        0.64           0.74         0.80         0.51        0.28              0.30      0.86       0.62       0.60            0.52
+   C LAUDE 3 O PUS      0.81        0.65        0.65           0.71         0.82         0.52        0.29              0.33      0.72       0.44       0.05            0.29
+   G EMINI 1.5 P RO     0.90        0.84        0.80           0.78         0.75         0.55        0.50              0.49      0.66       0.24       0.30            0.28
+       GLM-4            0.57        0.36        0.34           0.29         0.84         0.64        0.25              0.17      0.28       0.09       0.19            0.15
+   M OONSHOT- V 1       0.86        0.43        0.45           0.50         0.65         0.24        0.19              0.29      0.52       0.53       0.44            0.35
+
+
+Table 5: The P@32 performance on the English version of the Counting-Stars-(32)-(Multi-evidence Searching) as
+well as the Chinese and English versions of the Counting-Stars-(32)-(Multi-evidence Reasoning).
+
+
+more straightforward to evaluate. For a piece of test                                    3.2       Overall Performance
+data, the prediction results are evaluated starting
+from the first number of stars, that is, {number1},                                      Table 7 present the performance of GPT-4 Turbo,
+{number2}, ..., {numberM}. In this paper, we adopt                                       Claude3 Opus, Gemini 1.5 Pro, GLM-4, Moonshot-
+P@N as the evaluation metric, which includes two                                         v1 on the Chinese and English versions of the
+modes: one where N=M, representing the count-                                            Counting-Stars-(32)-(Multi-evidence Searching)
+ing times (here, M denotes the counting times); the                                      and Counting-Stars-(32)-(Multi-evidence Reason-
+other, referencing prior studies (Yuan et al., 2020;                                     ing). Overall, Claude3 Opus achieves the best per-
+Song et al., 2023a,b, 2024), adopts the P@M as                                           formance on the Chinese version of the Counting-
+the evaluation metric, where M denotes the total                                         Stars-(32)-(Multi-evidence Searching), Gemini 1.5
+number of the retrieved results.                                                         Pro obtains the best performance on the En-
+                                                                                         glish version of the Counting-Stars-(32)-(Multi-
+   Specifically, for the Multi-evidence Searching                                        evidence Searching) and the Chinese version of the
+task, if the results contain {number1}, it gets a                                        Counting-Stars-(32)-(Multi-evidence Reasoning),
+score of 1; if it doesn’t, it gets 0. Meanwhile, we                                      and GPT-4 Turbo obtains the best performance
+construct a rule-based evaluation approach for the                                       on the English version of the Counting-Stars-(32)-
+Multi-evidence Reasoning task, named P@32⋆ .                                             (Multi-evidence Reasoning). Although these LLMs
+For P@32⋆ , when the retrieved results contain only                                      have achieved nearly perfect performance on the
+{number1}, the score is 1; if it also contains {wrong                                    needle-in-a-haystack task, they still perform poorly
+number1}, the score is 0.5; if the value only con-                                       on the Counting-Stars, which indicates that the
+tains {wrong number1}, the score is 0.25, and if                                         needle-in-a-haystack is too simple to truly show
+both If not found, the score is 0.                                                       the capabilities of LLMs in processing long texts.
+                                                             Counting-Stars-(32)-(Multi-evidence Searching): GPT-4 Turbo (P@32: 0.697)
+                                                                                                                                                 1.0
+
+
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+     Counting Times                                                                                                                              0.8
+
+                                                                                                                                                 0.6
+
+
+
+
+                                                                                                                                                   Score
+                                                                                                                                                 0.4
+
+                                                                                                                                                 0.2
+
+                                                                                                                                                 0.0
+                                                                00
+                                                                00
+
+                                                            16 0
+                                                            20 0
+                                                            24 0
+                                                            28 0
+                                                            32 0
+                                                            36 0
+                                                            40 0
+                                                            44 0
+                                                            48 0
+                                                            52 0
+                                                            56 0
+                                                            60 0
+                                                            64 0
+                                                            68 0
+                                                            72 0
+                                                            76 0
+                                                            80 0
+                                                            84 0
+                                                            88 0
+                                                            92 0
+                                                            96 0
+                                                           10 0
+                                                           10 00
+                                                           10 00
+                                                           11 00
+                                                           11 00
+                                                           12 00
+                                                           12 00
+                                                           12 00
+                                                                00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                      40
+                                                             80
+
+
+
+
+                                                             00
+                                                             40
+                                                             80
+                                                             20
+                                                             60
+                                                             00
+                                                             40
+                                                             80
+                                                            12
+
+
+
+
+                                                                                           Context Length
+                                                            Counting-Stars-(32)-(Multi-evidence Searching): Claude3 Opus (P@32: 0.807)
+                                                                                                                                                 1.0
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+
+
+
+
+                                                                                                                                                 0.8
+     Counting Times
+
+
+
+
+                                                                                                                                                 0.6
+
+
+
+
+                                                                                                                                                   Score
+                                                                                                                                                 0.4
+
+                                                                                                                                                 0.2
+
+                                                                                                                                                 0.0
+                                                          00
+                                                          00
+
+                                                       16 0
+                                                       20 0
+                                                       24 0
+                                                       28 0
+                                                       32 0
+                                                       36 0
+                                                       40 0
+                                                       44 0
+                                                       48 0
+                                                       52 0
+                                                       56 0
+                                                       60 0
+                                                       64 0
+                                                       68 0
+                                                       72 0
+                                                       76 0
+                                                       80 0
+                                                       84 0
+                                                       88 0
+                                                       92 0
+                                                       96 0
+                                                      10 0
+                                                      10 00
+                                                      10 00
+                                                      11 00
+                                                      11 00
+                                                      12 00
+                                                      12 00
+                                                      12 00
+                                                           00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                        40
+                                                        80
+
+
+
+
+                                                        00
+                                                        40
+                                                        80
+                                                        20
+                                                        60
+                                                        00
+                                                        40
+                                                        80
+                                                       12
+
+
+
+
+                                                                                           Context Length
+                                                            Counting-Stars-(32)-(Multi-evidence Searching): Gemini Pro 1.5 (P@32: 0.775)
+                                                                                                                                                 1.0
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+
+
+
+
+                                                                                                                                                 0.8
+     Counting Times
+
+
+
+
+                                                                                                                                                 0.6
+
+
+
+
+                                                                                                                                                   Score
+                                                                                                                                                 0.4
+
+                                                                                                                                                 0.2
+
+                                                                                                                                                 0.0
+                                                          00
+                                                          00
+
+                                                       16 0
+                                                       20 0
+                                                       24 0
+                                                       28 0
+                                                       32 0
+                                                       36 0
+                                                       40 0
+                                                       44 0
+                                                       48 0
+                                                       52 0
+                                                       56 0
+                                                       60 0
+                                                       64 0
+                                                       68 0
+                                                       72 0
+                                                       76 0
+                                                       80 0
+                                                       84 0
+                                                       88 0
+                                                       92 0
+                                                       96 0
+                                                      10 0
+                                                      10 00
+                                                      10 00
+                                                      11 00
+                                                      11 00
+                                                      12 00
+                                                      12 00
+                                                      12 00
+                                                           00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                        40
+                                                        80
+
+
+
+
+                                                        00
+                                                        40
+                                                        80
+                                                        20
+                                                        60
+                                                        00
+                                                        40
+                                                        80
+                                                       12
+
+
+
+
+                                                                                          Context Length
+
+Figure 2: Visualization of the results on the Chinese version of the Counting-Stars-32-(Multi-evidence Searching).
+
+
+   The multi-evidence reasoning task necessitates                                                      has obtained surprising results under the 32K con-
+that LLMs engage in acquiring and reasoning mul-                                                       text length of the Chinese version of the Counting-
+tiple pieces of evidence simultaneously, which is                                                      Stars-(32)-(Multi-evidence Searching).
+more complex than the multi-evidence searching                                                            By analyzing the experimental results of several
+task. This task requires LLMs to sift through and                                                      long-context LLMs, we summarize three kinds of
+exclude inaccurate evidence while gathering infor-                                                     bad cases: (1) repeat a single number; (2) generate
+mation from a long context to answer questions.                                                        an increasing array; (3) fail to follow instruction,
+As indicated by the data in Table 7, each LLM                                                          as shown in Table 6.
+performs not well enough. Notably, in contrast to
+GPT-4 Turbo and Claude3 Opus, Gemini 1.5 Pro                                                           4      Discussion
+stands out for having gathered virtually no incor-                                                     We discuss the length-stability dilemma and the
+rect information, as shown in Figure 3.                                                                lost-in-the-middle phenomenon in this section.
+   From Table 4 and Table 5, it can be observed that
+all LLMs are capable of achieving higher scores                                                        4.1       The Length-Stability Dilemma
+in short-context scenarios, which confirms that the                                                    One phenomenon that puzzles us the most among
+Counting-Stars is reasonable and can be accom-                                                         the test results of both needle-in-a-haystack and
+plished by LLMs. However, as the context length                                                        Counting-Stars is why the same task performs well
+increases, the performance of all models shows a                                                       when the input context length is long but badly at
+downward trend. Among them, GPT-4 Turbo’s per-                                                         the shorter context (e.g., 112K and 108K in Fig-
+formance is relatively stable. In addition, GLM-4                                                      ure 2). It is important to note that this phenomenon
+                                                             Counting-Stars-(32)-(Multi-evidence Reasoning): GPT-4 Turbo (P@32: 0.473)
+                                                                                                                                                  1.0
+
+
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+     Counting Times                                                                                                                               0.8
+
+                                                                                                                                                  0.6
+
+
+
+
+                                                                                                                                                    Score
+                                                                                                                                                  0.4
+
+                                                                                                                                                  0.2
+
+                                                                                                                                                  0.0
+                                                                00
+                                                                00
+
+                                                            16 0
+                                                            20 0
+                                                            24 0
+                                                            28 0
+                                                            32 0
+                                                            36 0
+                                                            40 0
+                                                            44 0
+                                                            48 0
+                                                            52 0
+                                                            56 0
+                                                            60 0
+                                                            64 0
+                                                            68 0
+                                                            72 0
+                                                            76 0
+                                                            80 0
+                                                            84 0
+                                                            88 0
+                                                            92 0
+                                                            96 0
+                                                           10 0
+                                                           10 00
+                                                           10 00
+                                                           11 00
+                                                           11 00
+                                                           12 00
+                                                           12 00
+                                                           12 00
+                                                                00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                               00
+                                                      40
+                                                             80
+
+
+
+
+                                                             00
+                                                             40
+                                                             80
+                                                             20
+                                                             60
+                                                             00
+                                                             40
+                                                             80
+                                                            12
+
+
+
+
+                                                                                           Context Length
+                                                            Counting-Stars-(32)-(Multi-evidence Reasoning): Claude3 Opus (P@32: 0.488)
+                                                                                                                                                  1.0
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+
+
+
+
+                                                                                                                                                  0.8
+     Counting Times
+
+
+
+
+                                                                                                                                                  0.6
+
+
+
+
+                                                                                                                                                    Score
+                                                                                                                                                  0.4
+
+                                                                                                                                                  0.2
+
+                                                                                                                                                  0.0
+                                                          00
+                                                          00
+
+                                                       16 0
+                                                       20 0
+                                                       24 0
+                                                       28 0
+                                                       32 0
+                                                       36 0
+                                                       40 0
+                                                       44 0
+                                                       48 0
+                                                       52 0
+                                                       56 0
+                                                       60 0
+                                                       64 0
+                                                       68 0
+                                                       72 0
+                                                       76 0
+                                                       80 0
+                                                       84 0
+                                                       88 0
+                                                       92 0
+                                                       96 0
+                                                      10 0
+                                                      10 00
+                                                      10 00
+                                                      11 00
+                                                      11 00
+                                                      12 00
+                                                      12 00
+                                                      12 00
+                                                           00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                        40
+                                                        80
+
+
+
+
+                                                        00
+                                                        40
+                                                        80
+                                                        20
+                                                        60
+                                                        00
+                                                        40
+                                                        80
+                                                       12
+
+
+
+
+                                                                                           Context Length
+                                                            Counting-Stars-(32)-(Multi-evidence Reasoning): Gemini Pro 1.5 (P@32: 0.575)
+                                                                                                                                                  1.0
+             32 30 28 26 24 22 20 18 16 14 12 10 8 6 4 2
+
+
+
+
+                                                                                                                                                  0.8
+     Counting Times
+
+
+
+
+                                                                                                                                                  0.6
+
+
+
+
+                                                                                                                                                    Score
+                                                                                                                                                  0.4
+
+                                                                                                                                                  0.2
+
+                                                                                                                                                  0.0
+                                                          00
+                                                          00
+
+                                                       16 0
+                                                       20 0
+                                                       24 0
+                                                       28 0
+                                                       32 0
+                                                       36 0
+                                                       40 0
+                                                       44 0
+                                                       48 0
+                                                       52 0
+                                                       56 0
+                                                       60 0
+                                                       64 0
+                                                       68 0
+                                                       72 0
+                                                       76 0
+                                                       80 0
+                                                       84 0
+                                                       88 0
+                                                       92 0
+                                                       96 0
+                                                      10 0
+                                                      10 00
+                                                      10 00
+                                                      11 00
+                                                      11 00
+                                                      12 00
+                                                      12 00
+                                                      12 00
+                                                           00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                         00
+                                                        40
+                                                        80
+
+
+
+
+                                                        00
+                                                        40
+                                                        80
+                                                        20
+                                                        60
+                                                        00
+                                                        40
+                                                        80
+                                                       12
+
+
+
+
+                                                                                          Context Length
+
+Figure 3: Visualization of the results on the Chinese version of the Counting-Stars-32-(Multi-evidence Reasoning).
+
+
+becomes more pronounced as the length of the con-                                                      pabilities of LLMs, benefiting specific NLP tasks
+text increases. In other words, hiding the answer                                                      such as multi-document question answering. More-
+in different positions within different contexts re-                                                   over, stability refers to the understanding and rea-
+sults in LLMs failing to search it. Is this due to                                                     soning abilities of LLMs when handling different
+the different contexts surrounding the answer? Or                                                      long contexts, which is more crucial than merely
+is it because the distribution of the input context                                                    the length of context processing.
+length of the training data is not uniform, leading
+to differences in the capabilities of LLMs across                                                      4.2       Lost in the Middle
+various context lengths? Therefore, could increase                                                     Prior research indicates a performance decline in
+the robustness of LLMs help?                                                                           some LLMs when answers are positioned around
+   Based on the experiments in this paper, we are                                                      the middle of the long context (Liu et al., 2023).
+not yet able to determine the specific reasons be-                                                     Similar to (Zhang et al., 2024), however, our find-
+hind this phenomenon; identifying these reasons is                                                     ings can not strongly corroborate the lost-in-the-
+a goal that the next version of Counting-Stars aims                                                    middle phenomenon. One possible reason why we
+to achieve. We consider the most intuitive expla-                                                      obtain different observations from (Liu et al., 2023)
+nation to be that the long-context capabilities of                                                     is that they find the phenomenon via the test at most
+LLMs are still relatively weak, so when resources                                                      16K length contexts, which is not long enough. In
+are limited, some stability must be sacrificed. Ad-                                                    our experiments based on the Counting-Stars, we
+dressing this issue could help researchers better                                                      discover that the bad cases may not mainly appear
+analyze and enhance the long-context modeling ca-                                                      in the middle of the long context, especially for
+ Bad Case Description            Example
+ repeat a single number          [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+                                 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+                                 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+                                 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, ...]
+ generate increasing an array    [5, 9, 15, 19, 29, 39, 45, 49, 53, 59, 63, 67, 71, 75, 79, 83, 87, 91, 95, 99, 103, 107, 111, 115, 119, 123, 127, 131, 135, 139, 143, 147,
+                                 151, 155, 159, 163, 167, 171, 175, 179, 183, 187, 191, 195, 199, 203, 207, 211, 215, 219, 223, 227, 231, 235, 239, 243, 247, 251,
+                                 255, 259, 263, 267, 271, 275, 279, 283, 287, 291, 295, 299, 303, 307, 311, 315, 319, 323, 327, 331, 335, 339, 343, 347, 351, ...]
+ fail to follow instruction      "The little penguin counted 15 ★", "The little penguin counted 117 ★", "The little penguin counted 42 ★", "The little penguin
+                                 counted 69 ★", "The little penguins counted 58 ★", "The little penguin counted 107 ★", "The little penguin counted 9 ★", "The
+                                 little penguin counted 49 ★", "The little penguin counted 113 ★", . . .
+
+
+                                                      Table 6: Bad cases generated by LLMs.
+
+                                                        GPT-4 T URBO 1106                          G EMINI 1.5 P RO                         C LAUDE 3 O PUS
+         Models
+                                                     F1@32                F1@M                F1@32                F1@M                F1@32                F1@M
+        Multi-evidence Searching (ZH)                 0.808                0.808               0.866                0.866               0.887                0.889
+        Multi-evidence Searching (EN)                 0.789                0.790               0.904                0.905               0.784                0.784
+        Multi-evidence Reasoning (ZH)                 0.597                0.601               0.719                0.719               0.606                0.634
+        Multi-evidence Reasoning (EN)                 0.757                0.769               0.373                0.404               0.457                0.468
+
+
+                                Table 7: The F1@32 and F1@M performance on the Counting-Stars.
+
+
+the results of Claude3 Opus, as shown in Figure 2.                                         A recent benchmark for testing the long-context
+Hence, we hypothesize that the lost-in-the-middle                                       LLMs is needle-in-a-haystack, which asks LLMs to
+phenomenon only occurs in specific tasks, length                                        recite the information in a “needle” sentence (“The
+contexts, or models.                                                                    best thing to do in San Francisco is eat a sandwich
+   By observing the results of multiple experiments,                                    and sit in Dolores Park on a sunny day”) that is
+we guess that the lost-in-the-middle phenomenon                                         inserted at a designed location in a long text. The
+of LLMs is determined by their implicit reason-                                         difference between the needle-in-a-haystack and
+ing or thinking patterns when dealing with specific                                     existing benchmarks is that it does not rely on spe-
+tasks or length contexts. Interestingly, as illustrated                                 cific data, especially those that may be utilized to
+in Figure 6 ("fail to follow instruction"), when col-                                   train LLMs. In addition, the needle-in-a-haystack
+lecting the numbers of stars, LLMs first attempt to                                     can be treated as a benchmark where the test data
+memorize and recite relevant sentences and then                                         can be easily replaced to mitigate the issue of data
+further summarize them into the final result. Ac-                                       leakage, which generally occurs in existing long-
+cording to the above findings, we guess this kind of                                    context benchmarks. As mentioned before, how-
+implicit reasoning or thinking pattern may alleviate                                    ever, many recently released LLMs evaluate the
+the lost-in-the-middle phenomenon.                                                      capability of long-context handling by testing the
+                                                                                        needle-in-a-haystack, all achieving nearly perfect
+5     Related Work                                                                      performance, making it impossible to distinguish
+                                                                                        the gaps between different long-context LLMs.
+Prior research on long-context modeling has tradi-
+tionally adopted perplexity as the primary evalua-                                         The Counting-Stars evaluates the capabilities of
+tion metric (Peng et al., 2023; Chen et al., 2023).                                     multi-evidence searching and reasoning of LLMs,
+Meanwhile, synthetic tasks (e.g., retrieval tasks)                                      which should be more noteworthy in the long con-
+have been employed to gauge the capacity of LLMs                                        text modeling of LLMs, as reflected in tasks such
+to handle extremely long inputs (Li et al., 2023a).                                     as multi-document question answering and summa-
+However, as highlighted in Xiong et al. (2023), nei-                                    rization. Concretely, the former primarily evaluates
+ther perplexity scores nor performance on synthetic                                     the capability of LLMs to collect multiple pieces of
+tasks may fully capture the effectiveness of LLMs                                       evidence simultaneously (distinguishing between
+in real-world applications. Several benchmarks pro-                                     long context and inserted sentences), while the lat-
+posed by Bai et al. (2023b); An et al. (2023); Yuan                                     ter tests the ability of LLMs to gather and reason
+et al. (2024); Qiu et al. (2024); Zhang et al. (2024)                                   various pieces of evidence at the same time cor-
+recently aim to evaluate long-context LLMs.                                             rectly, that is, reasoning is required when collecting
+information (distinguishing between correct and in-     (1) Potential uncertainty in our experiments.
+correct evidence in inserted sentences). To the best    (a) Context Used.
+of our knowledge, the Counting-Stars is the first          Through our experiments, it has been discov-
+scalable long-context benchmark to ask LLMs to          ered that for tests like needle-in-a-haystack and
+simultaneously differentiate between correct and        Counting-Stars, different contexts may cause varia-
+incorrect evidence in each inserted sentence.           tions in the results. However, all experiments use
+   Furthermore, similar to the recent benchmark         the same context information in this paper. It must
+(Li et al., 2023b), we refer to the long-dependency     be noted, though, that different LLMs show varia-
+tasks as those that require capturing and understand-   tions in performance across different contexts.
+ing inter-dependency across multiple pieces of ev-      (b) Prompt Used.
+idence spanning the entire long context. Hence,            It is well known that LLMs are very sensitive to
+the Counting-Stars can also be considered a long-       the design of prompts, and the results of different
+dependency task when calculating scores from the        prompts can vary greatly. However, our experi-
+sample level, i.e., one testing sample only computes    ments only constructed reasonable prompts that
+one score. In addition, since sentences are pieces of   clearly express the task requirements without de-
+evidence and distributed throughout the entire long     liberately optimizing the prompts. From the experi-
+context, it is expected that other abilities behind     mental results, each model understood the prompts
+long-context LLMs could be analyzed, including          correctly without ambiguity.
+the long-context processing strategies and atten-       (c) Service Used.
+tion mechanisms, which is meaningful for studying          Due to regional access restrictions on the tested
+the capability of long-context LLMs. It is worth        LLMs in this paper, two different services are used
+mentioning that the cost of the Counting-Stars is       to test the five LLMs discussed in this paper: API
+lower than that of the needle-in-a-haystack, which      and poe.com. Concretely, the latter approach does
+is beneficial for reducing carbon emissions.            not allow adjusting model parameters, such as tem-
+                                                        perature. Therefore, when using the former, we set
+6   Conclusion                                          the temperature to 0 to ensure, as much as possible,
+In this paper, we propose Counting-Stars, a multi-      the fairness of evaluation settings. However, using
+evidence, position-aware, and scalable benchmark        different access approaches may introduce some
+for evaluating the multiple pieces of evidence re-      hard-to-find issues, potentially leading to biases in
+trieval capabilities of LLMs via two counting-based     the testing results.
+tasks. Utilizing the Counting-Stars, we conduct in-     (d) Evaluation Used.
+triguing analyses on the behavior of LLMs, includ-         Actually, the adopted evaluation metric in this
+ing the length-stability dilemma and the absence of     paper seems too simple, particularly in the multi-
+the "lost-in-the-middle" phenomenon. Our analysis       evidence reasoning task. A more comprehensive
+provides valuable insights into how LLMs handle         and reasonable evaluation metric may better reflect
+long contexts, which can inform and guide future        LLMs’ long-context capability, such as using dif-
+research endeavors.                                     ferent context lengths as weights.
+                                                        (2) Experiments on more LLMs.
+7   Limitations                                         In the future, we will evaluate more famous LLMs
+                                                        on the Counting-Stars, such as Llama38 , Mistral9 ,
+While this paper offers some insights into the per-     Llama2 (Touvron et al., 2023), Mixtral (Jiang et al.,
+formance of long-context LLMs, it may not be            2024), Command-R10 , LongLoRA (Chen et al.,
+sufficiently diverse or extensive to provide a com-     2024), LongAlpaca(Chen et al., 2024), LWM (Liu
+prehensive evaluation of the long-context capabil-      et al., 2024), Qwen (Bai et al., 2023a), DeepSeek-
+ities of LLMs, a constraint common to most anal-        V2 (DeepSeek-AI, 2024), etc.
+yses and benchmarks. However, we consider that          (3) Future expansion of the Counting-Stars.
+for long-context scenarios, the capability to acquire   Initially, the Counting-Stars is designed to require
+multi-evidence is the most critical capability, which   LLMs to count the total number of stars in all sen-
+is also the central aspect tested by the Counting-         8
+                                                             https://github.com/meta-llama/llama3
+Stars. Finally, we analyze and summarize poten-            9
+                                                             https://mistral.ai/news/la-plateforme/
+tial uncertainty in our experiments, experiments on       10
+                                                             https://docs.cohere.com/docs/command-r#
+more famous LLMs.                                       model-details
+tences inserted in the long context, which aims to          Xuancheng Ren, Chuanqi Tan, Sinan Tan, Jianhong
+test the multi-evidence searching of LLMs from a            Tu, Peng Wang, Shijie Wang, Wei Wang, Shengguang
+                                                            Wu, Benfeng Xu, Jin Xu, An Yang, Hao Yang, Jian
+long dependency perspective. However, we find
+                                                            Yang, Shusheng Yang, Yang Yao, Bowen Yu, Hongyi
+that if LLMs are required to calculate the total num-       Yuan, Zheng Yuan, Jianwei Zhang, Xingxuan Zhang,
+ber of stars, they usually perform poorly. Specif-          Yichang Zhang, Zhenru Zhang, Chang Zhou, Jingren
+ically, we analyze the reasons for the bad perfor-          Zhou, Xiaohuan Zhou, and Tianhang Zhu. 2023a.
+mance, which mainly include three points:                   Qwen technical report. Preprint, arXiv:2309.16609.
+                                                          Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu,
+   • LLMs are unable to discover the sentences              Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao
+     describing the little penguin counted stars.           Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang,
+                                                            and Juanzi Li. 2023b. Longbench: A bilingual,
+   • LLMs are able to discover all sentences but            multitask benchmark for long context understanding.
+     cannot remember them all.                              CoRR, abs/2308.14508.
+
+   • LLMs are able to remember all sentences but          Ramakrishna Bairi, Atharv Sonwane, Aditya Kanade,
+                                                            Vageesh D. C, Arun Iyer, Suresh Parthasarathy, Sri-
+     need better mathematical ability to calculate          ram K. Rajamani, Balasubramanyan Ashok, and
+     the total numbers correctly.                           Shashank Shet. 2023. Codeplan: Repository-
+                                                            level coding using llms and planning. CoRR,
+Still, we find that even if it is a simple mathematical     abs/2309.12499.
+problem of calculating “1 + 1 + 1 + 1 + 1 + 1 + 1
+                                                          Avi Caciularu, Matthew E. Peters, Jacob Goldberger,
++1+1+1+1+1+1+1+1+1+1+1+1+                                   Ido Dagan, and Arman Cohan. 2023. Peek across:
+1+1+1+1+1+1+1+1+1+1+1+1+1                                   Improving multi-document modeling via cross-
++ 1 + 1 + 1”, the probability of LLMs calculating           document question-answering. In Proceedings of
+correctly is lower. So, introducing the summation           the 61st Annual Meeting of the Association for Com-
+                                                            putational Linguistics (Volume 1: Long Papers), ACL
+operation may be a simple and direct extension of           2023, Toronto, Canada, July 9-14, 2023, pages 1970–
+the Counting-Stars. However, this paper currently           1989. Association for Computational Linguistics.
+focuses on the multi-evidence retrieval abilities of
+                                                          Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai,
+LLMs in long contexts. Therefore, we have chosen            Zhijian Liu, Song Han, and Jiaya Jia. 2023. Longlora:
+to require LLMs to list all the numbers of stars.           Efficient fine-tuning of long-context large language
+   To further optimize and enhance the Counting-            models. CoRR, abs/2309.12307.
+Stars, we imagine other evaluation strategies simi-
+                                                          Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai,
+lar to the Counting-Stars, such as scattering stars         Zhijian Liu, Song Han, and Jiaya Jia. 2024. Longlora:
+by different players and specifying LLMs to search          Efficient fine-tuning of long-context large language
+for the stars counted by one of them. Based on the          models. Preprint, arXiv:2309.12307.
+above idea, adding more complex interactions be-          DeepSeek-AI. 2024. Deepseek-v2: A strong, economi-
+tween players may construct a more difficult ques-          cal, and efficient mixture-of-experts language model.
+tion for evaluating LLMs.                                   Preprint, arXiv:2405.04434.
+
+Acknowledgments                                           Yao Fu, Rameswar Panda, Xinyao Niu, Xiang Yue, Han-
+                                                            naneh Hajishirzi, Yoon Kim, and Hao Peng. 2024.
+We thank the three anonymous reviewers for care-            Data engineering for scaling language models to 128k
+                                                            context. CoRR, abs/2402.10171.
+fully reading our paper and their insightful com-
+ments and suggestions.                                    Yunpeng Huang, Jingwei Xu, Zixu Jiang, Junyu Lai,
+                                                            Zenan Li, Yuan Yao, Taolue Chen, Lijuan Yang, Zhou
+                                                            Xin, and Xiaoxing Ma. 2023. Advancing transformer
+References                                                  architecture in long-context large language models:
+                                                            A comprehensive survey. CoRR, abs/2311.12351.
+Chenxin An, Shansan Gong, Ming Zhong, Mukai Li,
+  Jun Zhang, Lingpeng Kong, and Xipeng Qiu. 2023.         Albert Q. Jiang, Alexandre Sablayrolles, Antoine
+  L-eval: Instituting standardized evaluation for long      Roux, Arthur Mensch, Blanche Savary, Chris
+  context language models. CoRR, abs/2307.11088.            Bamford, Devendra Singh Chaplot, Diego de las
+                                                            Casas, Emma Bou Hanna, Florian Bressand, Gi-
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang,       anna Lengyel, Guillaume Bour, Guillaume Lam-
+   Xiaodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei          ple, Lélio Renard Lavaud, Lucile Saulnier, Marie-
+   Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin,         Anne Lachaux, Pierre Stock, Sandeep Subramanian,
+   Runji Lin, Dayiheng Liu, Gao Liu, Chengqiang Lu,         Sophia Yang, Szymon Antoniak, Teven Le Scao,
+   Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren,           Théophile Gervet, Thibaut Lavril, Thomas Wang,
+  Timothée Lacroix, and William El Sayed. 2024. Mix-         Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton
+  tral of experts. Preprint, arXiv:2401.04088.               Ferrer, Moya Chen, Guillem Cucurull, David Esiobu,
+                                                             Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller,
+Dacheng Li, Rulin Shao, Anze Xie, Ying Sheng, Lian-          Cynthia Gao, Vedanuj Goswami, Naman Goyal, An-
+  min Zheng, Joseph Gonzalez, Ion Stoica, Xuezhe Ma,         thony Hartshorn, Saghar Hosseini, Rui Hou, Hakan
+  and Hao Zhang. 2023a. How long can context length          Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa,
+  of open-source LLMs truly promise? In NeurIPS              Isabel Kloumann, Artem Korenev, Punit Singh Koura,
+  2023 Workshop on Instruction Tuning and Instruction        Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Di-
+  Following.                                                 ana Liskovich, Yinghai Lu, Yuning Mao, Xavier Mar-
+                                                             tinet, Todor Mihaylov, Pushkar Mishra, Igor Moly-
+Jiaqi Li, Mengmeng Wang, Zilong Zheng, and Muhan             bog, Yixin Nie, Andrew Poulton, Jeremy Reizen-
+   Zhang. 2023b. Loogle: Can long-context lan-               stein, Rashi Rungta, Kalyan Saladi, Alan Schelten,
+   guage models understand long contexts? CoRR,              Ruan Silva, Eric Michael Smith, Ranjan Subrama-
+   abs/2311.04939.                                           nian, Xiaoqing Ellen Tan, Binh Tang, Ross Tay-
+                                                             lor, Adina Williams, Jian Xiang Kuan, Puxin Xu,
+Hao Liu, Wilson Yan, Matei Zaharia, and Pieter Abbeel.
+                                                             Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan,
+  2024. World model on million-length video and
+                                                             Melanie Kambadur, Sharan Narang, Aurelien Ro-
+  language with blockwise ringattention. Preprint,
+                                                             driguez, Robert Stojnic, Sergey Edunov, and Thomas
+  arXiv:2402.08268.
+                                                             Scialom. 2023. Llama 2: Open foundation and fine-
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paran-         tuned chat models. Preprint, arXiv:2307.09288.
+  jape, Michele Bevilacqua, Fabio Petroni, and Percy
+                                                           Wenhan Xiong, Jingyu Liu, Igor Molybog, Hejia Zhang,
+  Liang. 2023. Lost in the middle: How language
+                                                             Prajjwal Bhargava, Rui Hou, Louis Martin, Rashi
+  models use long contexts. CoRR, abs/2307.03172.
+                                                             Rungta, Karthik Abinav Sankararaman, Barlas Oguz,
+OpenAI. 2024. Gpt-4 technical report.         Preprint,      Madian Khabsa, Han Fang, Yashar Mehdad, Sharan
+  arXiv:2303.08774.                                          Narang, Kshitiz Malik, Angela Fan, Shruti Bhosale,
+                                                             Sergey Edunov, Mike Lewis, Sinong Wang, and Hao
+Bowen Peng, Jeffrey Quesnelle, Honglu Fan, and En-           Ma. 2023. Effective long-context scaling of founda-
+  rico Shippole. 2023. Yarn: Efficient context win-          tion models. CoRR, abs/2309.16039.
+  dow extension of large language models. CoRR,
+  abs/2309.00071.                                          Tao Yuan, Xuefei Ning, Dong Zhou, Zhijie Yang,
+                                                             Shiyao Li, Minghui Zhuang, Zheyue Tan, Zhuyu
+Zexuan Qiu, Jingjing Li, Shijue Huang, Wanjun Zhong,         Yao, Dahua Lin, Boxun Li, Guohao Dai, Shengen
+  and Irwin King. 2024. Clongeval: A chinese bench-          Yan, and Yu Wang. 2024. Lv-eval: A balanced long-
+  mark for evaluating long-context large language mod-       context benchmark with 5 length levels up to 256k.
+  els.                                                       CoRR, abs/2402.05136.
+
+Machel Reid, Nikolay Savinov, Denis Teplyashin,            Xingdi Yuan, Tong Wang, Rui Meng, Khushboo Thaker,
+ Dmitry, Lepikhin, Timothy Lillicrap, Jean baptiste          Peter Brusilovsky, Daqing He, and Adam Trischler.
+ Alayrac, Radu Soricut, Angeliki Lazaridou, Orhan Fi-        2020. One size does not fit all: Generating and evalu-
+ rat, Julian Schrittwieser, and et al. 2024. Gemini 1.5:     ating variable number of keyphrases. In Proceedings
+ Unlocking multimodal understanding across millions          of the 58th Annual Meeting of the Association for
+ of tokens of context. Preprint, arXiv:2403.05530.           Computational Linguistics, ACL 2020, Online, July
+                                                             5-10, 2020, pages 7961–7975. Association for Com-
+Mingyang Song, Haiyun Jiang, Lemao Liu, Shuming              putational Linguistics.
+  Shi, and Liping Jing. 2023a. Unsupervised keyphrase
+  extraction by learning neural keyphrase set function.    Xinrong Zhang, Yingfa Chen, Shengding Hu, Zi-
+  In Findings of the Association for Computational           hang Xu, Junhao Chen, Moo Khai Hao, Xu Han,
+  Linguistics: ACL 2023, Toronto, Canada, July 9-14,         Zhen Leng Thai, Shuo Wang, Zhiyuan Liu, and
+  2023, pages 2482–2494. Association for Computa-            Maosong Sun. 2024. ∞bench: Extending long
+  tional Linguistics.                                        context evaluation beyond 100k tokens. Preprint,
+                                                             arXiv:2402.13718.
+Mingyang Song, Haiyun Jiang, Shuming Shi, Songfang
+  Yao, Shilong Lu, Yi Feng, Huafeng Liu, and Liping
+  Jing. 2023b. Is chatgpt A good keyphrase generator?
+  A preliminary study. CoRR, abs/2303.13001.
+
+Mingyang Song, Mao Zheng, and Xuan Luo. 2024.
+  Counting-stars: A multi-evidence, position-aware,
+  and scalable benchmark for evaluating long-context
+  large language models. Preprint, arXiv:2403.11802.
+
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Al-
+  bert, Amjad Almahairi, Yasmine Babaei, Nikolay
+  Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti
+

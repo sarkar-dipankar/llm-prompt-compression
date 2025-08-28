@@ -1,5 +1,7 @@
 # LLMLingua: Coarse-to-Fine Prompt Compression
 
+[Paper (arXiv:2310.05736)](../papers/llmlingua.pdf)
+
 ## Algorithm Overview
 
 LLMLingua is a coarse-to-fine prompt compression method designed to accelerate LLM inference and reduce costs. It was one of the first widely-adopted prompt compression techniques that demonstrated practical value in production environments.

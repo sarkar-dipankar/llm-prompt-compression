@@ -1,5 +1,7 @@
 # Context-Aware Prompt Compression (CPC)
 
+*Note: While this technique is mentioned in our survey, we were unable to locate the specific paper that introduced this method. If you know of the original paper, please contribute by submitting a pull request or opening an issue.*
+
 ## Algorithm Overview
 
 Context-Aware Prompt Compression (CPC) is a semantic-level compression technique that operates at the sentence level using context-aware encoders trained through contrastive learning. It represents a significant advancement in prompt compression by prioritizing semantic coherence and readability over pure token reduction.

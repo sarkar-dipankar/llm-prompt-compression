@@ -1,5 +1,7 @@
 # GIST Tokens: Learned Compression through Attention Masking
 
+[Paper (arXiv:2401.09390)](../papers/gist-tokens.pdf)
+
 ## Algorithm Overview
 
 GIST Tokens represent a sophisticated approach to prompt compression that modifies Transformer attention masks during training to create compressed representations. This method introduces a novel architecture where gist tokens attend to full prompts while generation tokens access only compressed versions.
