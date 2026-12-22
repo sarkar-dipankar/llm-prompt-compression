@@ -285,3 +285,7 @@ For BibTeX users:
   howpublished = {\url{https://github.com/terraprompt/llm-prompt-compression}}
 }
 ```
+
+## License
+
+Copyright (c) 2025-2026 Dipankar Sarkar. The survey text (this README, `articles/` and `report.*`) is licensed under [CC BY 4.0](LICENSE). The papers in [`papers`](./papers) are the work of their authors and keep their own licenses; they are not covered by this license.
